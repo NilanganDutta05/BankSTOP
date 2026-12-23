@@ -1,0 +1,11 @@
+{
+  "name": "bankstop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static exam-prep question banks with model answers and saved progress.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "import": "node scripts/import-sample.mjs"
+  }
+}

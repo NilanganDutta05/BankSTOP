@@ -1,0 +1,992 @@
+{
+  "slug": "cloud-computing",
+  "title": "Cloud Computing",
+  "code": "Paper 7553",
+  "audience": "B.Tech CSE",
+  "term": "2026-27 odd semester",
+  "tagline": "118 exam questions for the 2026-27 odd semester, organised unit by unit, with full model answers, diagrams and comparison tables.",
+  "notes": [
+    "Answers follow the NIST definitions and current AWS, Azure and Google Cloud service names. Compiled from the question bank dated 15 October 2026. Questions cover the full MAKAUT syllabus."
+  ],
+  "units": [
+    {
+      "id": 1,
+      "title": "Cloud basics, models and management",
+      "color": "#1689f5",
+      "questions": [
+        {
+          "id": "q1",
+          "marks": 15,
+          "difficulty": "Hard",
+          "type": "Long answer",
+          "question": "<p>Evaluate the role of cloud management tools.</p>",
+          "answer": "<p><strong>Cloud management tools</strong> are software platforms that let an organisation <strong>monitor, control, automate, secure and optimise</strong> its cloud resources (compute, storage, network, applications) across public, private, hybrid and multi-cloud environments, from a single point of control.</p>\n<p><strong>Why they are needed:</strong> cloud environments are dynamic. Virtual machines are created and destroyed on demand, resources are spread across providers, and billing is pay-per-use. Without management tools, this leads to sprawl, cost overruns, security gaps and outages.</p>\n<p><strong>Main functions (roles)</strong></p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Role</th>\n<th>What the tool does</th>\n<th>Examples</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Provisioning and orchestration</strong></td>\n<td>Automates creation and configuration of resources from templates (Infrastructure as Code)</td>\n<td>AWS CloudFormation, Terraform, Ansible</td>\n</tr>\n<tr>\n<td><strong>Monitoring and performance</strong></td>\n<td>Tracks CPU, memory, latency and uptime; raises alerts</td>\n<td>Amazon CloudWatch, Azure Monitor, Google Cloud Monitoring, Nagios</td>\n</tr>\n<tr>\n<td><strong>Cost management</strong></td>\n<td>Tracks usage and spending, sets budgets, right-sizes instances</td>\n<td>AWS Cost Explorer, Azure Cost Management, CloudHealth</td>\n</tr>\n<tr>\n<td><strong>Security and compliance</strong></td>\n<td>Identity and access control, policy enforcement, audit logs, vulnerability scans</td>\n<td>AWS IAM, CloudTrail, Azure Policy, Prisma Cloud</td>\n</tr>\n<tr>\n<td><strong>Automation and auto-scaling</strong></td>\n<td>Scales resources up or down automatically with load</td>\n<td>AWS Auto Scaling, Kubernetes</td>\n</tr>\n<tr>\n<td><strong>Service catalogue and self-service</strong></td>\n<td>Lets users request approved, pre-configured services</td>\n<td>ServiceNow, VMware Aria</td>\n</tr>\n<tr>\n<td><strong>Backup and disaster recovery</strong></td>\n<td>Schedules snapshots and replication; restores after failure</td>\n<td>AWS Backup, Azure Site Recovery</td>\n</tr>\n<tr>\n<td><strong>Multi-cloud management</strong></td>\n<td>One dashboard for several providers</td>\n<td>VMware Aria, Morpheus, RightScale (Flexera)</td>\n</tr>\n<tr>\n<td><strong>Life-cycle management</strong></td>\n<td>Manages services from design to retirement</td>\n<td>Cloud management platforms</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>Evaluation: benefits</strong></p>\n<ul>\n<li><strong>Visibility</strong>: a single view of all resources and their health.</li>\n<li><strong>Cost control</strong>: removes idle resources and gives chargeback or showback reports.</li>\n<li><strong>Agility</strong>: automation cuts provisioning from weeks to minutes.</li>\n<li><strong>Reliability</strong>: proactive alerts, auto-healing and SLA monitoring.</li>\n<li><strong>Governance</strong>: consistent security policies and regulatory compliance.</li>\n</ul>\n<p><strong>Limitations and challenges</strong></p>\n<ul>\n<li>Vendor-specific tools can create <strong>lock-in</strong>, and native tools rarely manage other clouds well.</li>\n<li>Third-party platforms add <strong>licensing cost</strong> and complexity.</li>\n<li>They need <strong>skilled staff</strong> to configure policies and interpret data.</li>\n<li>Integrating them with legacy on-premise systems can be hard.</li>\n</ul>\n<p><strong>Conclusion:</strong> cloud management tools are essential for running cloud infrastructure efficiently, securely and economically. They turn the cloud's elasticity into controlled, measurable business value. The best choice balances native tools, for depth, against multi-cloud platforms, for breadth.</p>"
+        },
+        {
+          "id": "q2",
+          "marks": 15,
+          "difficulty": "Moderate",
+          "type": "Long answer",
+          "question": "<p>Explain identity management in cloud security and mention the key identity protocol standards.</p>",
+          "answer": "<p><strong>Identity management (IdM / IAM)</strong> is the set of processes, policies and technologies that make sure the <strong>right users (or services) get the right access to the right cloud resources at the right time, for the right reasons</strong>. In the cloud, users connect from anywhere to services spread across providers, so <strong>identity becomes the new security perimeter</strong>.</p>\n<p><strong>Core functions (the &quot;4 A's&quot;)</strong></p>\n<ol>\n<li><strong>Authentication</strong>: verifying who the user is (password, OTP, biometrics, <strong>multi-factor authentication</strong>).</li>\n<li><strong>Authorization</strong>: deciding what an authenticated user may do (role-based or attribute-based access control).</li>\n<li><strong>Administration (provisioning)</strong>: creating, updating and de-provisioning user accounts and roles across cloud services.</li>\n<li><strong>Auditing / accountability</strong>: logging and reviewing who accessed what, and when.</li>\n</ol>\n<p><strong>Key concepts</strong></p>\n<ul>\n<li><strong>Single Sign-On (SSO)</strong>: log in once and access many cloud applications.</li>\n<li><strong>Federated identity</strong>: identities managed by one domain (the Identity Provider, IdP) are trusted by other domains (Service Providers, SP), e.g. signing in to a SaaS app with your college Google account.</li>\n<li><strong>Identity as a Service (IDaaS)</strong>: identity management delivered from the cloud (Okta, Microsoft Entra ID, Auth0).</li>\n<li><strong>Least privilege</strong> and <strong>Zero Trust</strong>: give minimum rights and verify every request.</li>\n</ul>\n<p><strong>Key identity protocol standards</strong></p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Standard</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>SAML 2.0</strong> (Security Assertion Markup Language)</td>\n<td>XML-based exchange of authentication and authorization assertions between IdP and SP; widely used for enterprise SSO.</td>\n</tr>\n<tr>\n<td><strong>OAuth 2.0</strong></td>\n<td>An <em>authorization</em> framework: lets an application access a user's resources on another service using tokens, without sharing the password.</td>\n</tr>\n<tr>\n<td><strong>OpenID Connect (OIDC)</strong></td>\n<td>An <em>authentication</em> layer built on OAuth 2.0; returns an ID token (JWT) with user identity. &quot;Sign in with Google&quot; uses it.</td>\n</tr>\n<tr>\n<td><strong>SCIM</strong> (System for Cross-domain Identity Management)</td>\n<td>REST/JSON standard for automatic user provisioning and de-provisioning across cloud apps.</td>\n</tr>\n<tr>\n<td><strong>XACML</strong> (eXtensible Access Control Markup Language)</td>\n<td>XML policy language for fine-grained, attribute-based access control.</td>\n</tr>\n<tr>\n<td><strong>SPML</strong> (Service Provisioning Markup Language)</td>\n<td>Older XML standard for provisioning accounts.</td>\n</tr>\n<tr>\n<td><strong>WS-Federation / WS-Trust</strong></td>\n<td>Web-service federation standards, used with Microsoft ADFS.</td>\n</tr>\n<tr>\n<td><strong>LDAP / Kerberos</strong></td>\n<td>Directory and ticket-based authentication, often bridged to the cloud.</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>Example flow (SAML SSO):</strong> user opens the SaaS app → redirected to the IdP → logs in with MFA → IdP sends a signed SAML assertion → the SaaS app trusts it and grants access.</p>\n<p><strong>Benefits:</strong> a central point of control, less password fatigue, fast revocation when employees leave, compliance auditing, and protection against unauthorised access and data breaches.</p>"
+        },
+        {
+          "id": "q3",
+          "marks": 15,
+          "difficulty": "Hard",
+          "type": "Long answer",
+          "question": "<p>Discuss the porting of applications to the cloud using:</p>\n<ul>\n<li>(a) Simple Cloud API (7 marks)</li>\n<li>(b) AppZero Virtual Application Appliance (8 marks)</li>\n</ul>",
+          "answer": "<p><strong>Porting</strong> means moving an existing application to a cloud platform with minimum code changes, while avoiding lock-in to one provider.</p>\n<p><strong>(a) Simple Cloud API (7 marks)</strong></p>\n<p>The <strong>Simple Cloud API</strong> is an open-source initiative (led by Zend Technologies with IBM, Microsoft, Rackspace, Nirvanix and GoGrid) that provides a <strong>common, vendor-neutral PHP interface</strong> to cloud services. It was released as part of the Zend Framework (<code>Zend_Cloud</code>).</p>\n<ul>\n<li><strong>Idea:</strong> write the application once against a standard API. Adapters translate the calls to each provider's native API.</li>\n<li><strong>Three service interfaces:</strong>\n<ol>\n<li><strong>File storage</strong>: <code>Zend_Cloud_StorageService</code> (Amazon S3, Windows Azure Blob, Nirvanix, local file system).</li>\n<li><strong>Document storage</strong>: <code>Zend_Cloud_DocumentService</code> (Amazon SimpleDB, Azure Table).</li>\n<li><strong>Simple queue</strong>: <code>Zend_Cloud_QueueService</code> (Amazon SQS, Azure Queue).</li>\n</ol>\n</li>\n<li><strong>How porting works:</strong> the application calls <code>storeItem()</code>, <code>fetchItem()</code>, <code>sendMessage()</code> and so on. To change provider, you change only the <strong>adapter configuration</strong>, not the code.</li>\n<li><strong>Benefits:</strong> portability, interoperability, avoidance of vendor lock-in, and a lower learning curve.</li>\n<li><strong>Limitations:</strong> it covers only common features (the <em>lowest common denominator</em>), so provider-specific advanced features are lost. It is PHP-only.</li>\n</ul>\n<pre class=\"code lang-text\"><code>Application ──► Simple Cloud API ──► Adapter ──► Amazon S3 / Azure / Nirvanix\n</code></pre>\n<p><strong>(b) AppZero Virtual Application Appliance (8 marks)</strong></p>\n<p><strong>AppZero</strong> takes a different approach: instead of rewriting code, it <strong>packages an existing server application, with all its dependencies, into a self-contained &quot;Virtual Application Appliance&quot; (VAA)</strong> that can run on any server or cloud.</p>\n<ul>\n<li>A <strong>VAA</strong> contains the application binaries, configuration files, registry entries, libraries and middleware. It does <strong>not</strong> contain the operating system (unlike a VM image).</li>\n<li>It runs on top of the host OS through a thin <strong>isolation layer</strong>, so the application is <em>decoupled from the OS</em> and from the underlying infrastructure.</li>\n<li><strong>Porting steps:</strong>\n<ol>\n<li><strong>Install / capture</strong>: install the application into AppZero, which records files and registry changes.</li>\n<li><strong>Package</strong>: create the VAA.</li>\n<li><strong>Move</strong>: copy the VAA to the target (Amazon EC2, Azure, data-centre server).</li>\n<li><strong>Run</strong>: start it on the target OS with no reinstallation or code change.</li>\n</ol>\n</li>\n<li><strong>Advantages</strong>\n<ul>\n<li>No source-code changes; suits legacy Windows server applications.</li>\n<li>Small size (no OS inside), so it is faster to move than a full VM image.</li>\n<li>The application can be moved between clouds, so there is no lock-in.</li>\n<li>Useful for <strong>application upgrades and migrations</strong>, e.g. moving from Windows Server 2003 to 2012.</li>\n</ul>\n</li>\n<li><strong>Limitations:</strong> the target OS family must be compatible. Hardware-dependent and kernel-level applications cannot be packaged.</li>\n</ul>\n<p><strong>Comparison</strong></p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Simple Cloud API</th>\n<th>AppZero VAA</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Code-level abstraction</td>\n<td>Package-level (binary) abstraction</td>\n</tr>\n<tr>\n<td>Needs the application written or modified to use the API</td>\n<td>No code change</td>\n</tr>\n<tr>\n<td>Suits new cloud-aware PHP applications</td>\n<td>Suits existing legacy server applications</td>\n</tr>\n</tbody>\n</table></div>"
+        },
+        {
+          "id": "q4",
+          "marks": 15,
+          "difficulty": "Moderate",
+          "type": "Long answer",
+          "question": "<p>(a) Define load balancing in cloud computing.<br />\n(b) Explain how network resources are used for load balancing.<br />\n(c) Discuss the use of Google Cloud Load Balancing as an example.</p>",
+          "answer": "<p><strong>(a) Definition</strong></p>\n<p><strong>Load balancing</strong> is the process of <strong>distributing incoming network traffic or workloads across several servers or resources</strong>, so that no single resource is overloaded. It improves <strong>availability, response time, throughput and fault tolerance</strong>. In the cloud it works together with <strong>auto-scaling</strong>: as instances are added or removed, the load balancer adjusts automatically.</p>\n<p><strong>(b) Use of network resources for load balancing</strong></p>\n<p>Load balancing uses network devices and services at different layers:</p>\n<ul>\n<li><strong>Load balancer (hardware or software)</strong>: a device or virtual appliance in front of a server pool with a single <strong>virtual IP (VIP)</strong>. Clients connect to the VIP, and the balancer forwards each request to a healthy back-end server.</li>\n<li><strong>Layer 4 (transport) balancing</strong>: decisions based on IP address and TCP/UDP port; fast and protocol-agnostic.</li>\n<li><strong>Layer 7 (application) balancing</strong>: decisions based on HTTP headers, URL path, cookies and so on, e.g. <code>/video</code> goes to video servers. Also handles <strong>SSL termination</strong>.</li>\n<li><strong>DNS load balancing</strong>: DNS returns different IP addresses (round-robin or geo-DNS) to spread users across data centres.</li>\n<li><strong>Anycast networking</strong>: one IP address announced from many locations, so users reach the nearest point of presence.</li>\n<li><strong>Application Delivery Controllers (ADCs)</strong>: advanced balancers with caching, compression, firewalling and acceleration.</li>\n<li><strong>Health checks</strong>: periodic probes remove failed servers from rotation.</li>\n<li><strong>Session persistence (sticky sessions)</strong>: keeps a user on the same server when needed.</li>\n</ul>\n<p><strong>Algorithms:</strong> round robin, weighted round robin, least connections, least response time, IP hash, and resource-based (CPU or memory).</p>\n<pre class=\"code lang-text\"><code>Clients → DNS/Anycast → Load Balancer (VIP) → [Server 1] [Server 2] [Server 3]\n                                ↑ health checks ↑\n</code></pre>\n<p><strong>(c) Google Cloud Load Balancing (example)</strong></p>\n<p>Google Cloud Load Balancing is a <strong>fully distributed, software-defined, managed service</strong>. It is not a hardware box; it is built on the same front-end infrastructure that serves Google Search, Gmail and YouTube.</p>\n<ul>\n<li><strong>Global, single anycast IP</strong>: one IP address serves users worldwide. Traffic enters Google's network at the nearest edge location and goes to the closest healthy back end (<strong>cross-region failover</strong>).</li>\n<li><strong>Types</strong>\n<ul>\n<li><em>External Application Load Balancer</em> (HTTP/HTTPS, Layer 7): URL maps, SSL offload, integrated with <strong>Cloud CDN</strong> and <strong>Cloud Armor</strong> (DDoS and WAF protection).</li>\n<li><em>Network Load Balancer</em> (TCP/UDP, Layer 4): pass-through, high performance.</li>\n<li><em>Proxy Network Load Balancer</em> (TCP/SSL proxy).</li>\n<li><em>Internal Load Balancer</em>: for traffic between services inside a VPC.</li>\n</ul>\n</li>\n<li><strong>Auto-scaling integration</strong>: works with <em>managed instance groups</em>, GKE and Cloud Run, which scale back ends automatically.</li>\n<li><strong>No pre-warming</strong>: it can absorb sudden spikes, from zero to millions of requests per second.</li>\n<li><strong>Health checks</strong> and <strong>session affinity</strong> are built in.</li>\n</ul>\n<p><strong>Benefits:</strong> low latency for global users, high availability, built-in security, and pay-per-use pricing with no hardware to manage.</p>"
+        },
+        {
+          "id": "q5",
+          "marks": 15,
+          "difficulty": "Easy",
+          "type": "Long answer",
+          "question": "<p>Explain the characteristics of cloud computing. Mention any four advantages of using cloud services.</p>",
+          "answer": "<p><strong>Cloud computing</strong> is the on-demand delivery of computing resources (servers, storage, databases, networking, software) over the Internet with pay-as-you-go pricing.</p>\n<p><strong>Characteristics</strong> (the five NIST essential characteristics, plus common extras)</p>\n<ol>\n<li><strong>On-demand self-service</strong>: users provision resources (VMs, storage) themselves through a web portal or API, without contacting the provider.</li>\n<li><strong>Broad network access</strong>: services are available over the network through standard devices (laptops, phones, tablets).</li>\n<li><strong>Resource pooling</strong>: the provider's resources serve many customers (<strong>multi-tenancy</strong>) and are assigned dynamically. Users do not know the exact physical location (<em>location independence</em>).</li>\n<li><strong>Rapid elasticity</strong>: resources scale out and in quickly, often automatically. To the user they appear unlimited.</li>\n<li><strong>Measured service</strong>: usage is metered (CPU hours, GB stored, bandwidth) and billed transparently (<strong>pay-per-use</strong>).</li>\n</ol>\n<p>Additional characteristics:</p>\n<ul>\n<li><strong>Multi-tenancy</strong>: many users share the same infrastructure securely.</li>\n<li><strong>High availability and reliability</strong>: redundancy across data centres.</li>\n<li><strong>Virtualization</strong>: the basis of resource pooling and isolation.</li>\n<li><strong>Automatic maintenance</strong>: the provider handles updates and patches.</li>\n</ul>\n<p><strong>Four advantages of cloud services</strong></p>\n<ol>\n<li><strong>Cost saving</strong>: no up-front capital expense (CapEx) on hardware; pay only for what you use (OpEx).</li>\n<li><strong>Scalability and flexibility</strong>: add or remove resources instantly with demand (e.g. a sale-day traffic spike).</li>\n<li><strong>Accessibility and collaboration</strong>: access data and applications from anywhere, and work on shared files in real time (Google Docs).</li>\n<li><strong>Reliability and disaster recovery</strong>: data is replicated across locations; automatic backups and fast recovery.</li>\n</ol>\n<p>Other advantages: faster deployment, automatic updates, environmental efficiency, and the security expertise of large providers.</p>"
+        },
+        {
+          "id": "q6",
+          "marks": 15,
+          "difficulty": "Easy",
+          "type": "Long answer",
+          "question": "<p>List and briefly explain the three service models of cloud computing, with examples.</p>",
+          "answer": "<p>Cloud services are delivered in three main layers, each building on the one below.</p>\n<pre class=\"code lang-text\"><code> ┌──────────────────────────────┐\n │  SaaS  – ready-to-use apps   │  ← end users\n ├──────────────────────────────┤\n │  PaaS  – development platform│  ← developers\n ├──────────────────────────────┤\n │  IaaS  – virtual hardware    │  ← system admins\n └──────────────────────────────┘\n</code></pre>\n<p><strong>1. Infrastructure as a Service (IaaS)</strong></p>\n<ul>\n<li>Provides <strong>virtualised computing resources</strong>: virtual machines, storage, networks and load balancers.</li>\n<li>The user manages the OS, middleware, runtime, data and applications; the provider manages the physical hardware and virtualization.</li>\n<li>Highest control and flexibility.</li>\n<li><strong>Examples:</strong> Amazon EC2, Amazon S3, Google Compute Engine, Microsoft Azure Virtual Machines, DigitalOcean.</li>\n</ul>\n<p><strong>2. Platform as a Service (PaaS)</strong></p>\n<ul>\n<li>Provides a <strong>ready platform for developing, testing and deploying applications</strong>: OS, runtime, databases, web servers and development tools.</li>\n<li>Developers focus only on code and data; the provider handles servers, scaling and patching.</li>\n<li><strong>Examples:</strong> Google App Engine, Heroku, Microsoft Azure App Service, Salesforce Force.com, AWS Elastic Beanstalk.</li>\n</ul>\n<p><strong>3. Software as a Service (SaaS)</strong></p>\n<ul>\n<li>Provides <strong>complete applications over the Internet</strong>, usually through a web browser, on subscription.</li>\n<li>The provider manages everything; the user just uses the software.</li>\n<li><strong>Examples:</strong> Gmail, Google Workspace, Microsoft 365, Salesforce CRM, Dropbox, Zoom.</li>\n</ul>\n<p><strong>Responsibility comparison</strong></p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Layer</th>\n<th>IaaS</th>\n<th>PaaS</th>\n<th>SaaS</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Applications</td>\n<td>User</td>\n<td>User</td>\n<td>Provider</td>\n</tr>\n<tr>\n<td>Data</td>\n<td>User</td>\n<td>User</td>\n<td>Provider (user owns)</td>\n</tr>\n<tr>\n<td>Runtime and middleware</td>\n<td>User</td>\n<td>Provider</td>\n<td>Provider</td>\n</tr>\n<tr>\n<td>OS</td>\n<td>User</td>\n<td>Provider</td>\n<td>Provider</td>\n</tr>\n<tr>\n<td>Virtualization, servers, storage, network</td>\n<td>Provider</td>\n<td>Provider</td>\n<td>Provider</td>\n</tr>\n</tbody>\n</table></div>"
+        },
+        {
+          "id": "q7",
+          "marks": 5,
+          "difficulty": "Hard",
+          "type": "Short answer",
+          "question": "<p>Evaluate the role of abstraction in simplifying complex cloud platforms for application developers.</p>",
+          "answer": "<p><strong>Abstraction</strong> hides the complex underlying details of the infrastructure (physical servers, networking, storage arrays, virtualization) and exposes only simple, high-level interfaces. It is the core idea that makes the cloud usable.</p>\n<p><strong>How abstraction helps developers</strong></p>\n<ul>\n<li><strong>Hardware abstraction (virtualization):</strong> developers see &quot;a VM with 4 vCPU and 16 GB RAM&quot;, not physical racks.</li>\n<li><strong>Service-level abstraction:</strong> in <strong>PaaS</strong> (Google App Engine, Heroku) developers just deploy code; the OS, scaling and patching are hidden. <strong>Serverless</strong> (AWS Lambda) goes further and hides servers entirely.</li>\n<li><strong>API abstraction:</strong> storage, queues and databases are used through simple REST APIs (<code>PUT object</code>, <code>GET object</code>).</li>\n<li><strong>Location abstraction:</strong> developers need not know which data centre runs their code.</li>\n<li><strong>Elasticity abstraction:</strong> auto-scaling and load balancing are handled by the platform.</li>\n</ul>\n<p><strong>Benefits:</strong> faster development and time-to-market, a smaller skill requirement, fewer infrastructure errors, portability through standard interfaces, and focus on business logic.</p>\n<p><strong>Limitations (evaluation):</strong> less control over performance tuning; &quot;leaky&quot; abstractions (hidden latency, cold starts); harder debugging; and dependence on provider-specific abstractions, which can cause <strong>vendor lock-in</strong>.</p>\n<p><strong>Verdict:</strong> abstraction greatly simplifies cloud development and is why PaaS and serverless are popular. Developers should still understand the layers below to optimise cost and performance.</p>"
+        },
+        {
+          "id": "q8",
+          "marks": 5,
+          "difficulty": "Hard",
+          "type": "Short answer",
+          "question": "<p>Critically evaluate the NIST cloud reference model and its impact on cloud adoption strategies.</p>",
+          "answer": "<p>The <strong>NIST Cloud Computing Reference Architecture</strong> (SP 500-292) is a vendor-neutral model that defines <strong>five major actors</strong> and their roles:</p>\n<ol>\n<li><strong>Cloud consumer</strong>: uses cloud services.</li>\n<li><strong>Cloud provider</strong>: makes services available (service orchestration, cloud service management, security, privacy).</li>\n<li><strong>Cloud auditor</strong>: independently assesses security, privacy and performance.</li>\n<li><strong>Cloud broker</strong>: manages the use, performance and delivery of services (intermediation, aggregation, arbitrage).</li>\n<li><strong>Cloud carrier</strong>: provides connectivity and transport (network and telecom providers).</li>\n</ol>\n<p>Together with the NIST definition (5 characteristics, 3 service models, 4 deployment models), it gives a common vocabulary.</p>\n<p><strong>Strengths and impact on adoption</strong></p>\n<ul>\n<li><strong>Common language</strong> for buyers, vendors and regulators, which simplifies RFPs and contracts.</li>\n<li><strong>Clear responsibility boundaries</strong>, helping organisations decide which model (IaaS, PaaS, SaaS) and which deployment (public, private, hybrid) fits.</li>\n<li>Highlights <strong>security, privacy and audit</strong> roles, which builds trust for governments and regulated sectors.</li>\n<li>Forms the basis of <strong>government cloud policies</strong> (e.g. FedRAMP in the USA, MeghRaj in India).</li>\n</ul>\n<p><strong>Weaknesses (critical view)</strong></p>\n<ul>\n<li>It is <strong>conceptual, not prescriptive</strong>: there are no implementation details or technical standards.</li>\n<li>It <strong>predates</strong> serverless, containers, edge computing and multi-cloud, so the newer XaaS models fit loosely.</li>\n<li>The actor roles often <strong>overlap</strong> in practice (e.g. a provider also acting as broker).</li>\n<li>It focuses on the US federal context.</li>\n</ul>\n<p><strong>Conclusion:</strong> the NIST model is an excellent framework for <em>planning</em> cloud adoption and governance, but it must be combined with practical frameworks (CSA, ISO 27017, vendor well-architected frameworks) for implementation.</p>"
+        },
+        {
+          "id": "q9",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>(a) Discuss the six stages of life-cycle management of cloud services.<br />\n(b) Explain why effective life-cycle management is crucial for cloud operations.</p>",
+          "answer": "<p><strong>(a) The six stages of the cloud service life cycle</strong></p>\n<ol>\n<li><strong>Service strategy / definition</strong>: identify business needs and define the service, its SLA, pricing and templates.</li>\n<li><strong>Service design / offering</strong>: design the architecture and publish the offering in the <strong>service catalogue</strong>.</li>\n<li><strong>Service contract / request (subscription)</strong>: the consumer requests the service and agrees the SLA and terms.</li>\n<li><strong>Provisioning / deployment</strong>: resources are allocated and configured automatically, and the service is activated.</li>\n<li><strong>Operation and monitoring (runtime management)</strong>: monitor performance, apply patches, scale, bill, and enforce the SLA.</li>\n<li><strong>Decommissioning / retirement</strong>: the service is withdrawn, data is archived or deleted securely, and resources are released.</li>\n</ol>\n<pre class=\"code lang-text\"><code>Strategy → Design/Offering → Request/Contract → Provision → Operate/Monitor → Retire\n                ▲───────────── continual improvement ─────────────┘\n</code></pre>\n<p><strong>(b) Why it is crucial</strong></p>\n<ul>\n<li><strong>Cost control</strong>: stops &quot;zombie&quot; resources that keep running and costing money.</li>\n<li><strong>SLA and quality assurance</strong>: continuous monitoring keeps performance on target.</li>\n<li><strong>Security and compliance</strong>: patching, audits and secure data disposal at retirement.</li>\n<li><strong>Agility</strong>: automated provisioning speeds up delivery.</li>\n<li><strong>Governance</strong>: clear ownership and records for every service.</li>\n<li><strong>Continual improvement</strong>: feedback from operations improves the next design.</li>\n</ul>"
+        },
+        {
+          "id": "q10",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Explain the process of porting applications to the cloud using a Simple Cloud API and the AppZero Virtual Application Appliance.</p>",
+          "answer": "<p><strong>1. Using the Simple Cloud API</strong></p>\n<p>The Simple Cloud API (Zend, IBM, Microsoft and others) gives one <strong>vendor-neutral PHP interface</strong> for cloud <strong>file storage, document storage and queue</strong> services.</p>\n<p><em>Process:</em></p>\n<ol>\n<li>Rewrite the application's storage and queue calls to use the Simple Cloud API (<code>Zend_Cloud</code>) instead of a provider-specific SDK.</li>\n<li>Configure the <strong>adapter</strong> for the chosen provider (Amazon S3/SQS, Azure Blob/Queue, Nirvanix …).</li>\n<li>Deploy. To move to another cloud, change only the adapter configuration, with no code rewrite.</li>\n</ol>\n<p><em>Benefit:</em> portability and no vendor lock-in. <em>Limit:</em> only common features are available, and it is PHP only.</p>\n<p><strong>2. Using the AppZero Virtual Application Appliance (VAA)</strong></p>\n<p>AppZero encapsulates an existing server application <strong>without its OS</strong> into a portable package.</p>\n<p><em>Process:</em></p>\n<ol>\n<li><strong>Capture</strong>: install the application into the AppZero environment, which records binaries, configuration, registry and dependencies.</li>\n<li><strong>Package</strong>: create the VAA.</li>\n<li><strong>Transfer</strong>: copy the VAA to the target cloud server (EC2, Azure VM, etc.).</li>\n<li><strong>Run</strong>: start it on the target OS. There is no reinstallation and no code change.</li>\n</ol>\n<p><em>Benefit:</em> moves legacy applications quickly and is lightweight compared with full VM images. <em>Limit:</em> the target OS must be compatible, and kernel-level applications are not supported.</p>"
+        },
+        {
+          "id": "q11",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>Classify and explain the different types of clouds based on deployment models.</p>",
+          "answer": "<p>Deployment models describe <strong>who owns the cloud, who manages it and who can access it</strong>.</p>\n<ol>\n<li>\n<p><strong>Public cloud</strong></p>\n<ul>\n<li>Owned and operated by a third-party provider and shared by many organisations over the Internet.</li>\n<li>Pay-per-use, highly scalable, no maintenance burden.</li>\n<li><em>Examples:</em> AWS, Microsoft Azure, Google Cloud.</li>\n<li><em>Drawback:</em> less control, and data-privacy concerns.</li>\n</ul>\n</li>\n<li>\n<p><strong>Private cloud</strong></p>\n<ul>\n<li>Used exclusively by <strong>one organisation</strong>; hosted on-premise or by a third party.</li>\n<li>High security, control and customisation, but costly.</li>\n<li><em>Examples:</em> VMware vSphere or OpenStack in a bank's data centre.</li>\n</ul>\n</li>\n<li>\n<p><strong>Community cloud</strong></p>\n<ul>\n<li>Shared by several organisations with <strong>common concerns</strong> (mission, security, compliance).</li>\n<li>Costs are shared among members.</li>\n<li><em>Examples:</em> a government cloud for ministries, a healthcare or university consortium cloud.</li>\n</ul>\n</li>\n<li>\n<p><strong>Hybrid cloud</strong></p>\n<ul>\n<li>A <strong>combination of two or more clouds</strong> (usually private and public) linked so that data and applications can move between them.</li>\n<li>Sensitive workloads stay private; peaks &quot;burst&quot; to the public cloud.</li>\n<li><em>Example:</em> a bank keeps customer records on a private cloud and runs analytics on AWS.</li>\n</ul>\n</li>\n</ol>\n<p>(Some texts add <strong>multi-cloud</strong>: using services from several public providers.)</p>"
+        },
+        {
+          "id": "q12",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>Define cloud computing. Describe its essential characteristics as per the NIST model.</p>",
+          "answer": "<p><strong>Definition (NIST SP 800-145):</strong> <em>&quot;Cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (e.g. networks, servers, storage, applications and services) that can be rapidly provisioned and released with minimal management effort or service provider interaction.&quot;</em></p>\n<p><strong>The five essential characteristics</strong></p>\n<ol>\n<li><strong>On-demand self-service</strong>: consumers provision computing capability automatically, without human interaction with the provider.</li>\n<li><strong>Broad network access</strong>: capabilities are available over the network through standard mechanisms, on varied devices (mobiles, laptops, workstations).</li>\n<li><strong>Resource pooling</strong>: the provider's resources are pooled to serve many consumers in a <strong>multi-tenant</strong> model, assigned dynamically, with location independence.</li>\n<li><strong>Rapid elasticity</strong>: capabilities can be scaled out and in quickly, sometimes automatically, and appear unlimited to the consumer.</li>\n<li><strong>Measured service</strong>: resource use is automatically metered, monitored, controlled and reported, giving transparency for both provider and consumer (pay-per-use).</li>\n</ol>\n<p>The NIST model also defines <strong>3 service models</strong> (IaaS, PaaS, SaaS) and <strong>4 deployment models</strong> (public, private, community, hybrid).</p>"
+        },
+        {
+          "id": "q13",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Explain the Cloud Cube Model with its four dimensions.</p>",
+          "answer": "<p>The <strong>Cloud Cube Model</strong> was proposed by the <strong>Jericho Forum</strong> (2009, part of The Open Group). It describes different <strong>cloud formations</strong> and helps organisations choose a secure way to collaborate in the cloud. It uses <strong>four dimensions</strong>, three of them drawn as the axes of a cube:</p>\n<ol>\n<li><strong>Internal (I) / External (E)</strong>: the <strong>physical location of the data</strong>. Is it inside the organisation's own boundary or outside it?</li>\n<li><strong>Proprietary (P) / Open (O)</strong>: the <strong>ownership of the technology, services and interfaces</strong>. Proprietary technology causes lock-in; open technology allows easy movement between providers.</li>\n<li><strong>Perimeterised (Per) / De-perimeterised (D-p)</strong>: the <strong>architectural mindset</strong>. Is the system protected by a traditional network perimeter (firewall), or does it work without relying on one, as in Jericho/zero-trust thinking?</li>\n<li><strong>Insourced / Outsourced</strong> (the fourth dimension, often shown by colour): <strong>who manages the cloud service</strong>, your own staff or a third party.</li>\n</ol>\n<pre class=\"code lang-text\"><code>           Open ▲\n                │   E/O/D-p  ← most flexible, ideal for collaboration\n                │\n Proprietary ───┼──────────► External\n              Internal\n         (third axis: Perimeterised ↔ De-perimeterised;\n          colour: Insourced / Outsourced)\n</code></pre>\n<p><em>Example:</em> <code>Internal / Proprietary / Perimeterised</code> is a traditional private data centre. <code>External / Open / De-perimeterised</code> is the most collaborative formation.</p>\n<p><strong>Use:</strong> it goes beyond the simple public/private split, and helps decide security needs and lock-in risk before moving to the cloud.</p>"
+        },
+        {
+          "id": "q14",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>State the features of network management systems used in cloud management. How is the entire cloud deployment stack monitored?</p>",
+          "answer": "<p><strong>Features of network or cloud management systems.</strong> The standard <strong>FCAPS</strong> model applies:</p>\n<ul>\n<li><strong>Fault management</strong>: detect, log, alert on and fix failures.</li>\n<li><strong>Configuration management</strong>: track and change the configuration of devices, VMs and software.</li>\n<li><strong>Accounting</strong>: meter resource usage for billing and chargeback.</li>\n<li><strong>Performance management</strong>: measure throughput, latency and use against SLAs.</li>\n<li><strong>Security management</strong>: control access, detect intrusions, keep audit trails.</li>\n</ul>\n<p>Cloud-specific additions: <strong>automated provisioning, auto-scaling, policy enforcement, a service catalogue, multi-tenant views and APIs</strong>.</p>\n<p><em>Products from large vendors:</em> Amazon CloudWatch and AWS Systems Manager, Azure Monitor, Google Cloud Operations Suite, VMware vRealize/Aria, IBM Tivoli, HP OpenView, CA Unified Infrastructure Management.</p>\n<p><strong>Monitoring the entire cloud deployment stack.</strong> Every layer must be watched, and the results correlated:</p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Layer</th>\n<th>What is monitored</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Facility / hardware</strong></td>\n<td>Power, cooling, server health, disk failures</td>\n</tr>\n<tr>\n<td><strong>Network</strong></td>\n<td>Bandwidth, packet loss, latency, firewall and load-balancer status</td>\n</tr>\n<tr>\n<td><strong>Virtualization / IaaS</strong></td>\n<td>Hypervisor and VM CPU, memory, I/O, VM sprawl</td>\n</tr>\n<tr>\n<td><strong>Platform / PaaS</strong></td>\n<td>Runtime, database, queues, middleware performance</td>\n</tr>\n<tr>\n<td><strong>Application / SaaS</strong></td>\n<td>Response time, errors, transactions per second, user experience</td>\n</tr>\n<tr>\n<td><strong>Security and compliance</strong></td>\n<td>Logins, access violations, configuration drift</td>\n</tr>\n<tr>\n<td><strong>Cost</strong></td>\n<td>Spending by service, idle resources</td>\n</tr>\n</tbody>\n</table></div>\n<p>Monitoring uses <strong>agents and APIs, logs, metrics and traces</strong>, synthetic transactions, dashboards and alerting. Provider-side tools only cover their own layers, so customers often add <strong>third-party tools</strong> (Datadog, Nagios, New Relic, Prometheus/Grafana) for end-to-end, multi-cloud visibility.</p>"
+        },
+        {
+          "id": "q15",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Evaluate the combined effect of encryption and auditing on data security.</p>",
+          "answer": "<p><strong>Encryption</strong> protects data <em>confidentiality</em>: stolen data is unreadable without the keys. <strong>Auditing</strong> provides <em>accountability</em>: logs show who accessed what and when, so misuse is detected. Together they give both <strong>prevention and detection</strong>, which supports compliance (GDPR, HIPAA).</p>"
+        },
+        {
+          "id": "q16",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Illustrate how service catalogues help in SOA-based clouds.</p>",
+          "answer": "<p>A <strong>service catalogue</strong> is a registry of available, approved services with their descriptions, SLAs and prices. In SOA-based clouds it lets consumers <strong>discover, select and reuse</strong> services and request them through self-service, which enables automated provisioning and governance.</p>"
+        },
+        {
+          "id": "q17",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Evaluate Google's use of load balancing for global services.</p>",
+          "answer": "<p>Google uses a <strong>global, software-defined, anycast-IP load balancer</strong>. Users are routed to the nearest healthy region through Google's edge network, with automatic cross-region failover and no pre-warming. This gives low latency and high availability for services like Search and YouTube.</p>"
+        },
+        {
+          "id": "q18",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Analyse why hybrid clouds are suitable for applications with sensitive data.</p>",
+          "answer": "<p>Sensitive data can be kept on the <strong>private cloud</strong> (control and compliance), while less sensitive workloads or peak loads use the <strong>public cloud</strong> (scalability and low cost). This balances security with flexibility.</p>"
+        },
+        {
+          "id": "q19",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is the role of encryption in the cloud?</p>",
+          "answer": "<p>Encryption converts data into ciphertext so that <strong>only authorised key holders can read it</strong>. It protects confidentiality <strong>at rest</strong> (stored) and <strong>in transit</strong> (TLS/SSL) on shared cloud infrastructure.</p>"
+        },
+        {
+          "id": "q20",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>Explain brokered cloud storage access.</p>",
+          "answer": "<p>Clients do not access the storage directly. A <strong>storage broker (proxy)</strong> sits between client and storage, authenticates requests and gives only limited, controlled access. This protects data if a client is compromised (e.g. two-tier proxy and broker architecture).</p>"
+        },
+        {
+          "id": "q21",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is the role of communication protocols in the cloud?</p>",
+          "answer": "<p>Protocols (HTTP/HTTPS, REST, SOAP, TCP/IP, AMQP, XMPP) define <strong>standard rules for exchanging data</strong> between clients, services and data centres, which enables interoperability, secure transfer and integration of cloud services.</p>"
+        },
+        {
+          "id": "q22",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>Differentiate between public and private clouds.</p>",
+          "answer": "<p>A <strong>public cloud</strong> is owned by a provider and shared by many users over the Internet; it is cheap and scalable (AWS). A <strong>private cloud</strong> is dedicated to one organisation; it offers more control and security but costs more (an on-premise OpenStack).</p>"
+        },
+        {
+          "id": "q23",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>What does IaaS stand for?</p>",
+          "answer": "<p><strong>Infrastructure as a Service</strong></p>"
+        },
+        {
+          "id": "q24",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>List the three major service models in cloud computing.</p>",
+          "answer": "<p><strong>IaaS, PaaS and SaaS</strong></p>"
+        },
+        {
+          "id": "q25",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Define cloud computing.</p>",
+          "answer": "<p>On-demand delivery of computing resources (servers, storage, software and so on) <strong>over the Internet</strong>, with rapid elasticity and <strong>pay-as-you-go</strong> pricing.</p>"
+        },
+        {
+          "id": "q26",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Name the four main cloud deployment models.</p>",
+          "answer": "<p><strong>Public, private, community and hybrid</strong> clouds.</p>"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Architecture, services and security",
+      "color": "#00a99d",
+      "questions": [
+        {
+          "id": "q27",
+          "marks": 15,
+          "difficulty": "Hard",
+          "type": "Long answer",
+          "question": "<p>Discuss cloud security with respect to:</p>\n<ul>\n<li>(a) Security boundaries and service boundaries</li>\n<li>(b) Data security issues</li>\n</ul>",
+          "answer": "<p><strong>(a) Security boundaries and service boundaries</strong></p>\n<p>The <strong>Cloud Security Alliance (CSA) cloud reference model</strong> stacks the service models: IaaS at the bottom (facilities, hardware, abstraction layer, connectivity), PaaS on top of it (integration, middleware, APIs), and SaaS at the top (data, presentation, applications). A <strong>security boundary</strong> is the line in this stack where the <strong>provider's security responsibility ends and the customer's begins</strong>. Its position depends on the service model.</p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Model</th>\n<th>Provider secures</th>\n<th>Customer secures</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>IaaS</strong></td>\n<td>Physical facility, hardware, network, hypervisor</td>\n<td>Guest OS, middleware, runtime, applications, data, identities</td>\n</tr>\n<tr>\n<td><strong>PaaS</strong></td>\n<td>Everything up to and including the platform/runtime</td>\n<td>Applications built on it, data, user access</td>\n</tr>\n<tr>\n<td><strong>SaaS</strong></td>\n<td>Almost the whole stack, including the application</td>\n<td>Data, user accounts, access policies</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li>The <strong>lower</strong> the service model, the <strong>more</strong> security responsibility moves to the customer. This is the <strong>shared-responsibility model</strong>.</li>\n<li><strong>Service boundary</strong>: the boundary of what the provider's service <em>delivers</em>, i.e. which functions, APIs and data the service exposes. The security boundary and the service boundary may not match. Any security function <strong>not</strong> delivered within the service boundary (e.g. encryption of application data in IaaS) must be provided by the customer or a third party.</li>\n<li><strong>Mapping process:</strong> (1) identify the service model, (2) map the provider's security controls, (3) compare them with the required controls (compliance model, e.g. ISO 27001, PCI-DSS), (4) fill the <strong>gaps</strong> with the customer's own controls or third-party security services.</li>\n<li>The CSA model therefore helps decide <strong>who is responsible for what</strong>, so nothing is left unprotected.</li>\n</ul>\n<pre class=\"code lang-text\"><code> SaaS  │ Apps │ ← provider responsibility grows upward\n PaaS  │ Platform/APIs │\n IaaS  │ Hardware, network, virtualization │\n        ↑ security boundary moves up as you go from IaaS → SaaS\n</code></pre>\n<p><strong>(b) Data security issues</strong></p>\n<p>In the cloud, data lives on infrastructure the customer does not control, which raises these issues:</p>\n<ol>\n<li><strong>Data confidentiality</strong>: other tenants, provider insiders or attackers may access the data.</li>\n<li><strong>Data integrity</strong>: unauthorised modification, corruption or loss.</li>\n<li><strong>Data location and jurisdiction</strong>: data stored in other countries is subject to their laws (data-sovereignty and compliance problems).</li>\n<li><strong>Data segregation (multi-tenancy)</strong>: one customer's data must be isolated from another's on shared storage.</li>\n<li><strong>Data in transit</strong>: interception (man-in-the-middle) between user and cloud.</li>\n<li><strong>Data remanence and deletion</strong>: deleted data may remain on disks or backups.</li>\n<li><strong>Data availability and lock-in</strong>: outages, or difficulty moving data to another provider.</li>\n<li><strong>Data breaches and account hijacking</strong>: weak credentials and insecure APIs.</li>\n<li><strong>Backup and recovery</strong>: whether the provider backs data up, and how fast it can be restored.</li>\n</ol>\n<p><strong>Countermeasures</strong></p>\n<ul>\n<li><strong>Encryption</strong> of data at rest (AES-256) and in transit (TLS), with customer-managed keys (KMS/HSM).</li>\n<li><strong>Brokered cloud storage access</strong>: clients never touch storage directly. A proxy or broker authenticates requests and limits exposure.</li>\n<li>Strong <strong>IAM</strong>, MFA and least privilege.</li>\n<li><strong>Auditing and logging</strong> (e.g. AWS CloudTrail), plus regular third-party audits.</li>\n<li>Data classification, data-loss prevention (DLP) and secure wiping.</li>\n<li>Contracts and SLAs that state data location, ownership and breach notification.</li>\n</ul>"
+        },
+        {
+          "id": "q28",
+          "marks": 15,
+          "difficulty": "Moderate",
+          "type": "Long answer",
+          "question": "<p>(a) Describe the cloud service life cycle and its six stages.<br />\n(b) Discuss why life-cycle management is essential.</p>",
+          "answer": "<p><strong>(a) Cloud service life cycle</strong></p>\n<p>Every cloud service passes through a defined life cycle from its creation to its retirement. Managing it in a structured way (as in ITIL-based cloud management) keeps services reliable, secure and cost-effective.</p>\n<pre class=\"code lang-text\"><code> 1. Strategy ─► 2. Design &amp; Offering ─► 3. Request/Contract ─► 4. Provisioning\n        ▲                                                            │\n        └──── 6. Retirement ◄──── 5. Operation &amp; Monitoring ◄─────────┘\n</code></pre>\n<ol>\n<li><strong>Service strategy / definition</strong>\nAnalyse business requirements, target users, costs and risks. Decide which service to offer (IaaS, PaaS or SaaS) and define its <strong>service template</strong>.</li>\n<li><strong>Service design and offering</strong>\nDesign the architecture, capacity, security and <strong>SLA</strong> (availability, performance, support). Publish the service with its pricing in the <strong>service catalogue</strong>.</li>\n<li><strong>Service request / contract (subscription)</strong>\nThe consumer selects the service from the catalogue, negotiates or accepts the SLA and subscribes. The contract defines rights, costs and responsibilities.</li>\n<li><strong>Service provisioning / deployment</strong>\nResources (VMs, storage, network, licences) are allocated and configured, usually <strong>automatically</strong> through orchestration. The service is activated and the user is given access.</li>\n<li><strong>Service operation and monitoring (runtime management)</strong>\nDay-to-day running: performance monitoring, SLA tracking, incident and problem management, patching, scaling, metering and <strong>billing</strong>, and change management.</li>\n<li><strong>Service decommissioning / retirement</strong>\nWhen the service is no longer needed or the contract ends, data is returned, archived or <strong>securely deleted</strong>, and resources are de-allocated and reused.</li>\n</ol>\n<p><strong>(b) Why life-cycle management is essential</strong></p>\n<ul>\n<li><strong>Cost optimisation</strong>: stops forgotten, idle resources (cloud sprawl) and tracks spending.</li>\n<li><strong>SLA compliance and quality</strong>: continuous monitoring keeps availability and performance at agreed levels.</li>\n<li><strong>Security and compliance</strong>: timely patching, access reviews, audit trails and secure data disposal at the end.</li>\n<li><strong>Speed and agility</strong>: standard templates and automated provisioning cut delivery time from weeks to minutes.</li>\n<li><strong>Governance and accountability</strong>: clear ownership and records for every service.</li>\n<li><strong>Capacity planning</strong>: usage data from the operation stage guides future strategy.</li>\n<li><strong>Continual improvement</strong>: lessons from operations and retirement feed back into the design of new services.</li>\n</ul>\n<p>Without life-cycle management, cloud environments become chaotic, expensive and insecure.</p>"
+        },
+        {
+          "id": "q29",
+          "marks": 15,
+          "difficulty": "Moderate",
+          "type": "Long answer",
+          "question": "<p>Explain the types of services required for cloud implementation and management.</p>",
+          "answer": "<p>Successfully adopting and running a cloud needs several groups of services, supplied by the provider, the customer's IT team or third-party partners.</p>\n<p><strong>A. Implementation (adoption) services</strong></p>\n<ol>\n<li><strong>Consulting and assessment</strong>: study existing IT, applications and workloads; analyse the business case, TCO and ROI; decide the deployment model and provider.</li>\n<li><strong>Architecture and design</strong>: design the cloud architecture, network, security model, high availability and disaster recovery.</li>\n<li><strong>Migration services</strong>: move applications and data to the cloud: lift-and-shift, re-platforming or re-factoring; P2V/V2V conversions; database migration.</li>\n<li><strong>Integration services</strong>: connect cloud applications with on-premise systems and other clouds through APIs, middleware and identity federation (hybrid integration).</li>\n<li><strong>Development and customisation</strong>: build cloud-native applications or customise SaaS (e.g. Salesforce on Force.com).</li>\n<li><strong>Testing and validation</strong>: performance, security and failover testing before go-live.</li>\n</ol>\n<p><strong>B. Management (operations) services</strong></p>\n<ol>\n<li><strong>Provisioning and orchestration</strong>: automated allocation and configuration of resources from templates.</li>\n<li><strong>Monitoring and performance management</strong>: track availability, utilisation and response time; alerting.</li>\n<li><strong>Service catalogue and self-service portal</strong>: let users request standard services.</li>\n<li><strong>Metering, billing and cost management</strong>: measure usage, show or charge back costs, optimise spending.</li>\n<li><strong>Security management</strong>: identity and access management, encryption and key management, firewalls, intrusion detection, vulnerability patching.</li>\n<li><strong>SLA and compliance management</strong>: check service levels; audit and report for regulations.</li>\n<li><strong>Configuration and change management</strong>: track configuration items and control changes.</li>\n<li><strong>Backup, disaster recovery and business continuity</strong>: snapshots, replication and recovery plans.</li>\n<li><strong>Capacity planning and auto-scaling</strong>: forecast demand and scale resources.</li>\n<li><strong>Load balancing</strong>: distribute traffic for performance and availability.</li>\n</ol>\n<p><strong>C. Support services</strong></p>\n<ul>\n<li><strong>Help desk and technical support</strong> (24×7), training for users and administrators, and documentation.</li>\n<li><strong>Managed services</strong>: an outside provider (MSP) runs day-to-day operations.</li>\n</ul>\n<p>Together these services make sure the cloud delivers its promised benefits (agility, cost saving, reliability) in a controlled and secure way.</p>"
+        },
+        {
+          "id": "q30",
+          "marks": 15,
+          "difficulty": "Easy",
+          "type": "Long answer",
+          "question": "<p>What is a hypervisor? Differentiate between Type I and Type II hypervisors with examples.</p>",
+          "answer": "<p><strong>Hypervisor (Virtual Machine Monitor, VMM)</strong></p>\n<p>A hypervisor is a software layer (or firmware) that <strong>creates and runs virtual machines (VMs)</strong>. It abstracts the physical hardware (CPU, memory, storage, network) and shares it among several <strong>guest operating systems</strong>, keeping each VM isolated from the others. It is the foundation of cloud computing, because it lets providers run many customer VMs on one physical server.</p>\n<p><strong>Functions:</strong> VM creation and deletion, CPU scheduling, memory management, I/O virtualization, isolation and security, live migration, and snapshots.</p>\n<pre class=\"code lang-text\"><code>   Type I (Bare-metal)                 Type II (Hosted)\n ┌──────┬──────┬──────┐            ┌──────┬──────┐\n │ VM 1 │ VM 2 │ VM 3 │            │ VM 1 │ VM 2 │\n ├──────┴──────┴──────┤            ├──────┴──────┤\n │     Hypervisor     │            │  Hypervisor │ ← application\n ├────────────────────┤            ├─────────────┤\n │      Hardware      │            │   Host OS   │\n └────────────────────┘            ├─────────────┤\n                                   │  Hardware   │\n                                   └─────────────┘\n</code></pre>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Feature</th>\n<th>Type I (bare-metal / native)</th>\n<th>Type II (hosted)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Runs on</td>\n<td><strong>Directly on the physical hardware</strong></td>\n<td><strong>On top of a host operating system</strong></td>\n</tr>\n<tr>\n<td>Performance</td>\n<td>High; direct hardware access, low overhead</td>\n<td>Lower; requests pass through the host OS</td>\n</tr>\n<tr>\n<td>Efficiency and scalability</td>\n<td>Very high; used in data centres and the cloud</td>\n<td>Limited; for desktops and testing</td>\n</tr>\n<tr>\n<td>Security</td>\n<td>Stronger; small attack surface</td>\n<td>Weaker; depends on host OS security</td>\n</tr>\n<tr>\n<td>Installation</td>\n<td>Replaces the OS on the server</td>\n<td>Installed like a normal application</td>\n</tr>\n<tr>\n<td>Use case</td>\n<td>Enterprise servers, public and private cloud</td>\n<td>Developers, students, testing, running another OS on a PC</td>\n</tr>\n<tr>\n<td><strong>Examples</strong></td>\n<td>VMware ESXi, Microsoft Hyper-V, Citrix XenServer (Xen), KVM*, Oracle VM Server</td>\n<td>Oracle VirtualBox, VMware Workstation / Player, VMware Fusion, Parallels Desktop, QEMU</td>\n</tr>\n</tbody>\n</table></div>\n<p>*KVM is built into the Linux kernel, which turns Linux itself into a Type I hypervisor.</p>\n<p><strong>Conclusion:</strong> cloud providers use Type I hypervisors (AWS Nitro/KVM and Xen, Azure Hyper-V, Google KVM) for performance and isolation. Type II hypervisors suit personal and testing use.</p>"
+        },
+        {
+          "id": "q31",
+          "marks": 15,
+          "difficulty": "Easy",
+          "type": "Long answer",
+          "question": "<p>Explain the cloud reference model and its components.</p>",
+          "answer": "<p>A <strong>cloud reference model</strong> is an abstract framework that describes the main components, actors, layers and their relationships in a cloud system. It gives everyone a <strong>common vocabulary</strong> for designing, comparing and securing cloud solutions. The most widely used is the <strong>NIST Cloud Computing Reference Architecture</strong> (SP 500-292).</p>\n<p><strong>A. The five actors (NIST)</strong></p>\n<ol>\n<li><strong>Cloud consumer</strong>: a person or organisation that uses cloud services (SaaS users, PaaS developers, IaaS administrators).</li>\n<li><strong>Cloud provider</strong>: makes the service available. Its components:\n<ul>\n<li><strong>Service orchestration</strong>: the <em>service layer</em> (SaaS, PaaS, IaaS), the <em>resource abstraction and control layer</em> (hypervisors, virtual resources) and the <em>physical resource layer</em> (hardware and facility).</li>\n<li><strong>Cloud service management</strong>: <em>business support</em> (accounts, contracts, billing), <em>provisioning and configuration</em> (rapid provisioning, metering, SLA monitoring) and <em>portability and interoperability</em>.</li>\n<li><strong>Security</strong> and <strong>privacy</strong>: cross-cutting concerns at all layers.</li>\n</ul>\n</li>\n<li><strong>Cloud auditor</strong>: performs independent assessments of security controls, privacy and performance.</li>\n<li><strong>Cloud broker</strong>: an intermediary that manages use, performance and delivery. It offers <em>service intermediation</em> (adding value, e.g. identity management), <em>aggregation</em> (combining services) and <em>arbitrage</em> (choosing the best provider dynamically).</li>\n<li><strong>Cloud carrier</strong>: provides network connectivity and transport between consumers and providers (ISPs, telecom operators).</li>\n</ol>\n<pre class=\"code lang-text\"><code> ┌───────────┐   ┌──────────────────── Cloud Provider ─────────────────────┐   ┌─────────┐\n │  Cloud    │   │  Service Orchestration      │ Cloud Service Management  │   │ Cloud   │\n │ Consumer  │◄─►│   SaaS / PaaS / IaaS        │ Business support          │◄─►│ Broker  │\n └───────────┘   │   Resource abstraction      │ Provisioning/config       │   └─────────┘\n ┌───────────┐   │   Physical resources        │ Portability/interop.      │\n │  Cloud    │   │        Security  ·  Privacy (cross-cutting)            │\n │ Auditor   │   └──────────────────────────────────────────────────────────┘\n └───────────┘            ↑ Cloud Carrier (network) connects all ↑\n</code></pre>\n<p><strong>B. Layered (service) view</strong></p>\n<p>The model is also described as a stack:</p>\n<ul>\n<li><strong>SaaS</strong>: applications for end users.</li>\n<li><strong>PaaS</strong>: runtime, middleware and development tools.</li>\n<li><strong>IaaS</strong>: virtualised compute, storage and network.</li>\n<li><strong>Physical layer</strong>: data-centre hardware and facilities.</li>\n</ul>\n<p><strong>C. Deployment view:</strong> public, private, community and hybrid clouds.</p>\n<p><strong>Importance:</strong> it clarifies roles and responsibilities, supports procurement and SLAs, maps security controls (as in the CSA model) and lets different vendors' offerings be compared.</p>"
+        },
+        {
+          "id": "q32",
+          "marks": 15,
+          "difficulty": "Moderate",
+          "type": "Long answer",
+          "question": "<p>Explain the building blocks of cloud architecture: composability, infrastructure, platforms, virtual appliances, communication protocols, applications, and connecting to the cloud by clients.</p>",
+          "answer": "<p>A cloud is built in layers. Each layer offers services to the one above it through standard interfaces.</p>\n<pre class=\"code lang-text\"><code>   Clients (browser, thin/thick client, mobile)  ── connect over Internet/VPN\n ┌────────────────────────────────────────────┐\n │ Applications (SaaS)                         │\n │ Platforms (PaaS: runtimes, frameworks, DBs) │  ← composed from services\n │ Virtual appliances / machine images         │\n │ Infrastructure (IaaS: virtualized compute,  │\n │   storage, network on physical servers)     │\n └────────────────────────────────────────────┘\n      Communication protocols tie the layers together\n</code></pre>\n<p><strong>1. Composability</strong>\nApplications are <strong>built by combining (composing) smaller, reusable components and services</strong>. A composable component is:</p>\n<ul>\n<li><strong>Modular</strong>: self-contained and independent.</li>\n<li><strong>Stateless</strong>: each request is handled independently of earlier ones, which makes scaling easy.</li>\n<li>Reachable through a standard interface (API).</li>\n</ul>\n<p>This is the SOA idea applied to the cloud. For example, a web application composed from a storage service, a queue service and a database service.</p>\n<p><strong>2. Infrastructure</strong>\nThe physical and virtualised base: servers, storage, network and data centres. <strong>Virtualization</strong> turns this hardware into a pool of resources that can be divided into virtual machines. Delivered to users as <strong>IaaS</strong> (Amazon EC2, Azure VMs).</p>\n<p><strong>3. Platforms</strong>\nA software layer on top of the infrastructure that gives developers a ready <strong>runtime, middleware, database and tools</strong>, delivered as <strong>PaaS</strong> (Google App Engine, Azure, Force.com). Developers deploy code without managing servers.</p>\n<p><strong>4. Virtual appliances</strong>\nA <strong>virtual appliance</strong> is a pre-configured <strong>VM image</strong> containing an OS plus a ready application stack (e.g. a LAMP web server, firewall or database appliance). It is deployed in one step on a hypervisor or cloud, usually packaged in <strong>OVF</strong> format. Appliances make deployment fast and repeatable.</p>\n<p><strong>5. Communication protocols</strong>\nClouds rely on <strong>standard, open protocols</strong> so that services can talk to each other and to clients:</p>\n<ul>\n<li><strong>HTTP/HTTPS</strong> and <strong>REST</strong>, <strong>SOAP/XML</strong> and <strong>JSON</strong> for web services.</li>\n<li><strong>XML-RPC</strong>, <strong>AMQP</strong> and <strong>XMPP</strong> for messaging.</li>\n<li><strong>TCP/IP</strong>, <strong>TLS/SSL</strong> for transport and security.</li>\n</ul>\n<p>These give interoperability between heterogeneous systems.</p>\n<p><strong>6. Applications</strong>\nCloud applications are designed to run on this distributed, elastic platform. They are typically <strong>multi-tenant</strong>, scale horizontally, are delivered over the web, and are reached through APIs. Delivered as <strong>SaaS</strong> (Gmail, Salesforce, Microsoft 365).</p>\n<p><strong>7. Connecting to the cloud by clients</strong>\nClients reach cloud services in several ways:</p>\n<ul>\n<li><strong>Web browser</strong>: the most common way (HTTPS), needs no installation.</li>\n<li><strong>Thin clients</strong>: minimal local processing; work happens in the cloud (e.g. Chromebooks, virtual desktops).</li>\n<li><strong>Thick (fat) clients</strong>: full applications that sync with cloud services (e.g. desktop Outlook, OneDrive sync).</li>\n<li><strong>Mobile apps and APIs/SDKs</strong>: programmatic access.</li>\n</ul>\n<p><strong>Securing the connection:</strong> <strong>HTTPS/TLS</strong>, a <strong>VPN</strong> to create a secure tunnel to a private cloud, <strong>SSH</strong> for administering servers, and dedicated links (AWS Direct Connect, Azure ExpressRoute). Clients should also be authenticated (SSO, MFA).</p>"
+        },
+        {
+          "id": "q33",
+          "marks": 5,
+          "difficulty": "Hard",
+          "type": "Short answer",
+          "question": "<p>Evaluate the future potential of Compliance as a Service (CaaS) in managing regulatory challenges in multi-cloud environments.</p>",
+          "answer": "<p><strong>Compliance as a Service (CaaS)</strong> is a cloud-delivered service that continuously <strong>monitors, assesses, enforces and reports</strong> compliance with regulations and standards (GDPR, HIPAA, PCI-DSS, ISO 27001, India's DPDP Act 2023) across an organisation's cloud resources.</p>\n<p><strong>Why it is needed in multi-cloud:</strong> each provider (AWS, Azure, GCP) has different controls, logs and configurations. Data crosses borders, regulations keep changing, and manual audits cannot keep up with resources that change by the minute.</p>\n<p><strong>Potential and benefits</strong></p>\n<ul>\n<li><strong>Unified view</strong>: one dashboard for compliance posture across all clouds.</li>\n<li><strong>Continuous, automated checking</strong>: policy-as-code detects misconfigurations (open storage buckets, unencrypted disks) in real time and can fix them automatically.</li>\n<li><strong>Ready-made frameworks</strong>: pre-mapped controls for many regulations, updated by the provider as laws change.</li>\n<li><strong>Audit readiness</strong>: evidence and reports are produced automatically, cutting audit cost and time.</li>\n<li><strong>AI/ML analytics</strong> will increasingly predict risks and interpret new regulations.</li>\n</ul>\n<p><strong>Challenges</strong></p>\n<ul>\n<li>It adds yet another provider, which means a trust and <strong>liability</strong> question: the customer stays legally accountable.</li>\n<li>Coverage gaps for niche or local regulations.</li>\n<li>Integration complexity and cost; possible tool lock-in.</li>\n</ul>\n<p><strong>Verdict:</strong> CaaS has strong future potential and is likely to become standard practice (as CSPM/CNAPP tools), but it complements, rather than replaces, internal governance and legal expertise.</p>"
+        },
+        {
+          "id": "q34",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Explain the functionality mapping of cloud applications. How does it help in designing efficient cloud-based systems?</p>",
+          "answer": "<p><strong>Functionality mapping</strong> is the process of <strong>breaking an application into its functional components</strong> (user interface, business logic, data storage, messaging, authentication, batch processing …) and <strong>mapping each component to the most suitable cloud service model, service and deployment option</strong>. It also maps the provider's built-in functions (including security functions) against what the application requires, to find <strong>gaps</strong>.</p>\n<p><em>Example mapping (an e-commerce site):</em></p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Function</th>\n<th>Cloud mapping</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Web front end</td>\n<td>PaaS (App Engine / Azure App Service) behind a load balancer and CDN</td>\n</tr>\n<tr>\n<td>Product images</td>\n<td>Object storage (S3 / Blob)</td>\n</tr>\n<tr>\n<td>Orders database</td>\n<td>Managed SQL (RDS / SQL Azure)</td>\n</tr>\n<tr>\n<td>Order processing</td>\n<td>Message queue (SQS) plus serverless functions</td>\n</tr>\n<tr>\n<td>User login</td>\n<td>IDaaS (Cognito / Entra ID)</td>\n</tr>\n<tr>\n<td>Analytics</td>\n<td>Big-data service (BigQuery)</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>How it helps design efficient systems</strong></p>\n<ul>\n<li><strong>Right service for each part</strong>: avoids over-provisioning and lowers cost.</li>\n<li><strong>Independent scaling</strong> of each component (loose coupling, as in SOA and microservices).</li>\n<li><strong>Clarifies responsibilities and security gaps</strong>: shows which controls the provider supplies and which the designer must add.</li>\n<li><strong>Identifies dependencies and data flows</strong>, which helps latency, availability and portability planning.</li>\n<li><strong>Simplifies migration</strong>: shows which parts can move as they are and which need re-design.</li>\n</ul>"
+        },
+        {
+          "id": "q35",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Evaluate the significance of security boundaries and security service boundaries in cloud security mapping.</p>",
+          "answer": "<ul>\n<li><strong>Security boundary:</strong> the point in the cloud stack where the <strong>provider's security responsibility ends and the customer's begins</strong>. It moves <em>up</em> the stack from IaaS to PaaS to SaaS: in IaaS the customer secures the OS and above; in SaaS the provider secures almost everything except data and user access.</li>\n<li><strong>Security service boundary:</strong> the limit of the <strong>security functions actually delivered</strong> by the provider's service (e.g. firewall, encryption, IAM, logging). Anything outside it must be added by the customer or third-party security services.</li>\n</ul>\n<p><strong>Significance in cloud security mapping (as in the CSA model)</strong></p>\n<ol>\n<li><strong>Clear accountability</strong>: removes the &quot;I thought the provider did it&quot; gaps that cause breaches.</li>\n<li><strong>Gap analysis</strong>: compare the security controls inside the provider's boundary with the controls required by compliance frameworks (PCI-DSS, ISO 27001). The difference is the <strong>customer's job</strong>.</li>\n<li><strong>Choosing the service model</strong>: organisations with strict control needs may prefer IaaS (more control), while others choose SaaS (less burden).</li>\n<li><strong>Contract and SLA definition</strong>: the boundaries become explicit terms in contracts.</li>\n<li><strong>Audit and compliance</strong>: auditors check each side against its responsibilities.</li>\n</ol>\n<p><strong>Conclusion:</strong> correctly mapping both boundaries is the basis of the <strong>shared-responsibility model</strong> and essential for effective cloud security.</p>"
+        },
+        {
+          "id": "q36",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>What are the main components of Microsoft's Windows Azure platform?</p>",
+          "answer": "<p><strong>Windows Azure</strong> (now <strong>Microsoft Azure</strong>) is Microsoft's cloud platform for building, hosting and scaling applications in Microsoft data centres. Its classic main components:</p>\n<ol>\n<li><strong>Windows Azure (operating system layer)</strong>\n<ul>\n<li><strong>Compute</strong>: runs applications as <em>roles</em>: <strong>Web role</strong> (IIS web front end), <strong>Worker role</strong> (background processing) and <strong>VM role</strong>.</li>\n<li><strong>Storage</strong>: <strong>Blobs</strong> (large binary files), <strong>Tables</strong> (structured NoSQL), <strong>Queues</strong> (messages between roles) and <strong>Drives</strong>.</li>\n<li><strong>Fabric Controller</strong>: the &quot;brain&quot; that manages servers, deploys roles, monitors health and handles failures and scaling.</li>\n</ul>\n</li>\n<li><strong>SQL Azure</strong> (now Azure SQL Database): a fully managed relational database service in the cloud, based on SQL Server.</li>\n<li><strong>Windows Azure AppFabric</strong>: middleware services. <strong>Service Bus</strong> connects applications across networks and firewalls; <strong>Access Control Service</strong> gives federated identity and authorization; <strong>Caching</strong>.</li>\n<li><strong>Content Delivery Network (CDN)</strong>: caches blobs and static content at edge locations for fast global delivery.</li>\n<li><strong>Windows Azure Marketplace</strong>: an online market for data (DataMarket) and applications.</li>\n<li><strong>Windows Azure Connect / Virtual Network</strong>: secure connectivity between on-premise and Azure.</li>\n</ol>\n<p>Today Azure offers 200+ services: VMs, App Service, Functions, Cosmos DB, AKS, Entra ID and more.</p>"
+        },
+        {
+          "id": "q37",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>Discuss the different service models of cloud computing with suitable examples.</p>",
+          "answer": "<ol>\n<li>\n<p><strong>Infrastructure as a Service (IaaS)</strong>: provides virtual machines, storage, networks and load balancers on demand. The user manages the OS, runtime and applications; the provider manages the hardware and virtualization. Most control.\n<em>Examples:</em> Amazon EC2, Google Compute Engine, Azure Virtual Machines.\n<em>Use:</em> hosting websites, test labs, big-data clusters.</p>\n</li>\n<li>\n<p><strong>Platform as a Service (PaaS)</strong>: provides a complete development and deployment platform (OS, runtime, database, web server, tools). Developers deploy only code; scaling and patching are automatic.\n<em>Examples:</em> Google App Engine, Heroku, Azure App Service, Salesforce Force.com.\n<em>Use:</em> building web and mobile applications and APIs quickly.</p>\n</li>\n<li>\n<p><strong>Software as a Service (SaaS)</strong>: provides ready-to-use applications over the Internet on subscription. The provider manages everything.\n<em>Examples:</em> Gmail, Microsoft 365, Salesforce CRM, Zoom, Dropbox.\n<em>Use:</em> email, office productivity, CRM.</p>\n</li>\n</ol>\n<p><strong>Responsibility increases for the user from SaaS to PaaS to IaaS</strong>, while ease of use increases in the opposite direction. Newer models include FaaS (serverless), DBaaS, IDaaS, CaaS and so on, collectively called <strong>XaaS</strong>.</p>"
+        },
+        {
+          "id": "q38",
+          "marks": 5,
+          "difficulty": "Hard",
+          "type": "Short answer",
+          "question": "<p>Explain the following IaaS concepts: workloads, partitioning of virtual private server instances, pods, aggregations and silos.</p>",
+          "answer": "<ul>\n<li><strong>Workload:</strong> the basic unit of work deployed in IaaS, i.e. an <strong>application or service running in a virtual machine (instance)</strong>. Workloads are sized by the resources they need (CPU, RAM, storage, I/O), and the provider charges for them.</li>\n<li><strong>Partitioning of virtual private server (VPS) instances:</strong> a physical server is <strong>divided by the hypervisor into several isolated virtual servers</strong>. Each VPS gets its own share of CPU, memory and storage, its own OS and root access, and behaves like a dedicated server, while the hardware is shared. Instances come in standard sizes (e.g. EC2 instance types) and can be resized.</li>\n<li><strong>Pods:</strong> cloud providers group a set of servers, with their storage and networking, into a <strong>pod</strong>: a standard, repeatable building block managed as one unit. A pod is limited in size by the capacity of the network and management system. When demand grows, the provider adds more pods.</li>\n<li><strong>Aggregations:</strong> pods are <strong>aggregated</strong> (combined) into larger <strong>pools</strong> within a data centre or site, e.g. an <strong>availability zone</strong>. Aggregation lets workloads move between pods for load balancing and failover. A provider's region is an aggregation of such pools.</li>\n<li><strong>Silos:</strong> when a cloud infrastructure <strong>isolates one user's (or one private cloud's) resources</strong> so that its management system cannot interoperate with other clouds, it forms an <strong>information silo</strong>. Silos give strong isolation and security, but limit portability and sharing. Many private clouds are silos.</li>\n</ul>\n<pre class=\"code lang-text\"><code> Server → partitioned into VPS instances → servers grouped into a POD\n PODs → aggregated into pools / availability zones → regions\n Isolated private cloud with no interoperability → SILO\n</code></pre>"
+        },
+        {
+          "id": "q39",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Explain brokered cloud storage access, storage location and tenancy, and the role of encryption and auditing in cloud data security.</p>",
+          "answer": "<p><strong>1. Brokered cloud storage access</strong>\nClients never connect to the storage directly. A <strong>two-tier design</strong> is used:</p>\n<ul>\n<li>A <strong>proxy</strong> receives the client's request and passes it to the <strong>broker</strong>.</li>\n<li>The <strong>broker</strong> authenticates the request, checks permissions and then accesses the storage system on the client's behalf, returning only the allowed data.</li>\n</ul>\n<pre class=\"code lang-text\"><code> Client → Proxy (no storage credentials) → Broker (full credentials) → Cloud storage\n</code></pre>\n<p>If the proxy or client is compromised, the attacker still has <strong>no direct access</strong> to the storage, because the credentials stay with the broker.</p>\n<p><strong>2. Storage location and tenancy</strong></p>\n<ul>\n<li><strong>Location:</strong> a customer may not know which country or data centre holds the data. Laws such as GDPR and India's DPDP Act 2023 impose data-residency requirements, so contracts should state the <strong>regions</strong> used, and providers let customers choose them.</li>\n<li><strong>Tenancy:</strong> in multi-tenant storage, many customers share the same hardware. The provider must ensure strict <strong>logical isolation</strong> (separate namespaces, access controls, per-tenant encryption keys) so that one tenant can never read another's data. Single-tenant (dedicated) options exist for sensitive workloads.</li>\n</ul>\n<p><strong>3. Encryption</strong>\nData is encrypted <strong>at rest</strong> (AES-256) and <strong>in transit</strong> (TLS). Customer-managed keys (KMS/HSM) keep control with the customer, and stolen data cannot be read.</p>\n<p><strong>4. Auditing and compliance</strong>\nLogs record every access and change (who, what, when). Regular third-party audits (ISO 27001, SOC 2) and compliance reports prove that controls are in place and detect misuse.</p>"
+        },
+        {
+          "id": "q40",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Explain cloud transactions, application attributes and cloud service attributes, and system abstraction.</p>",
+          "answer": "<p><strong>Cloud transactions</strong>\nA transaction is a unit of work that must be <strong>all-or-nothing</strong>. In the cloud, data is distributed and replicated across many servers and regions, so traditional <strong>ACID</strong> transactions with two-phase commit are slow and limit scalability. Cloud applications therefore often use:</p>\n<ul>\n<li><strong>BASE</strong> (Basically Available, Soft state, <strong>Eventual consistency</strong>): replicas converge over time.</li>\n<li><strong>Compensating transactions / sagas</strong>: each step has an &quot;undo&quot; action in case a later step fails.</li>\n<li>Strong consistency only where it is essential (e.g. payments). Managed databases (RDS, Spanner) provide ACID within their scope.</li>\n</ul>\n<p><strong>Application attributes</strong> (what a well-designed cloud application should have)</p>\n<ul>\n<li><strong>Stateless</strong> components, so any instance can serve any request.</li>\n<li><strong>Horizontal scalability</strong> (scale out).</li>\n<li><strong>Loose coupling</strong> and modularity (services and APIs).</li>\n<li><strong>Multi-tenancy</strong> with data isolation.</li>\n<li><strong>Fault tolerance</strong>: designed to survive instance failures.</li>\n<li><strong>Security</strong> and configuration kept outside the code.</li>\n</ul>\n<p><strong>Cloud service attributes</strong> (what the cloud service provides)</p>\n<ul>\n<li>On-demand <strong>self-service</strong> and <strong>API access</strong>.</li>\n<li><strong>Elasticity</strong> and automatic scaling.</li>\n<li><strong>Metering and pay-per-use</strong> billing.</li>\n<li><strong>SLAs</strong> for availability and performance.</li>\n<li><strong>Location independence</strong> and resource pooling.</li>\n</ul>\n<p><strong>Functionality mapping</strong> matches the application's needs to these service attributes.</p>\n<p><strong>System abstraction</strong>\nThe cloud <strong>hides the details of the physical system</strong> (servers, storage devices, network layout, location) behind virtual resources and APIs. The application sees &quot;a VM&quot;, &quot;a bucket&quot; or &quot;a queue&quot;, not the hardware. This makes development simpler, allows resources to be moved or replaced transparently, and enables <strong>cloud bursting</strong>: an application running in a private cloud uses extra public-cloud capacity at peak load without being changed.</p>"
+        },
+        {
+          "id": "q41",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>Define cloud bursting.</p>",
+          "answer": "<p>A hybrid-cloud technique: an application normally runs in the <strong>private cloud</strong> and <strong>&quot;bursts&quot; into the public cloud</strong> to use extra capacity when demand spikes.</p>"
+        },
+        {
+          "id": "q42",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Compare the SaaS and Open SaaS models.</p>",
+          "answer": "<p><strong>SaaS</strong> delivers proprietary software as a service (e.g. Salesforce). <strong>Open SaaS</strong> delivers software built on <strong>open-source</strong> applications and standards (e.g. SugarCRM, WordPress), which gives more transparency, customisation, portability and less lock-in.</p>"
+        },
+        {
+          "id": "q43",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Discuss the challenges in porting legacy applications to the cloud.</p>",
+          "answer": "<p>Tight coupling and monolithic design, dependence on specific OS or hardware, licensing restrictions, data-migration volume, latency, security and compliance concerns, and the need for re-architecture to use elasticity.</p>"
+        },
+        {
+          "id": "q44",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>State the function of load balancing in the cloud.</p>",
+          "answer": "<p>To <strong>distribute workload and traffic evenly</strong> across several servers, so that no server is overloaded. This improves performance, availability and fault tolerance.</p>"
+        },
+        {
+          "id": "q45",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What are virtual appliances?</p>",
+          "answer": "<p><strong>Pre-configured VM images</strong> that contain an OS plus an application stack, ready to deploy on a hypervisor (often in <strong>OVF</strong> format), e.g. a ready LAMP-server or firewall appliance.</p>"
+        },
+        {
+          "id": "q46",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>Explain composability in cloud architecture.</p>",
+          "answer": "<p>The ability to <strong>build applications by combining reusable, independent service components</strong> (through standard interfaces and APIs) that can be assembled, reconfigured and replaced. It is a core SOA principle.</p>"
+        },
+        {
+          "id": "q47",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>How does a hybrid cloud combine features?</p>",
+          "answer": "<p>It joins <strong>private (or on-premise) and public clouds</strong> through networking, standard APIs and orchestration, so data and workloads can move between them. This combines private-cloud security with public-cloud scalability.</p>"
+        },
+        {
+          "id": "q48",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Name one benefit of cloud computing.</p>",
+          "answer": "<p><strong>Cost saving</strong> through pay-as-you-go pricing, with no up-front hardware. (Others: scalability, accessibility.)</p>"
+        },
+        {
+          "id": "q49",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Name any two characteristics of cloud computing.</p>",
+          "answer": "<p><strong>On-demand self-service</strong> and <strong>rapid elasticity</strong>. (Others: resource pooling, broad network access, measured service.)</p>"
+        },
+        {
+          "id": "q50",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Give an example of a SaaS provider.</p>",
+          "answer": "<p><strong>Google Workspace (Gmail)</strong>, Salesforce or Microsoft 365.</p>"
+        },
+        {
+          "id": "q51",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is a pod in IaaS?</p>",
+          "answer": "<p>A <strong>group of servers, with their storage and networking, managed as one standard building block</strong>. Providers add pods to grow capacity.</p>"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "SOA, PaaS and cloud platforms",
+      "color": "#f0553a",
+      "questions": [
+        {
+          "id": "q52",
+          "marks": 15,
+          "difficulty": "Hard",
+          "type": "Long answer",
+          "question": "<p>Define IDaaS. Discuss its components and benefits.</p>",
+          "answer": "<p><strong>Identity as a Service (IDaaS)</strong> is a cloud-based service that delivers <strong>identity and access management (IAM)</strong> functions (authentication, authorization, single sign-on, user provisioning and auditing) <strong>on a subscription basis from the cloud</strong>, instead of from on-premise identity servers. It manages <em>who you are</em> and <em>what you can access</em> across cloud and on-premise applications.</p>\n<p><em>Examples:</em> Okta, Microsoft Entra ID (Azure AD), Ping Identity, Google Cloud Identity, Auth0, OneLogin, AWS IAM Identity Center.</p>\n<p><strong>Components of IDaaS</strong></p>\n<ol>\n<li><strong>Identity directory / user store</strong>: a central cloud directory of users, groups, attributes and credentials. It can synchronise with on-premise Active Directory or LDAP.</li>\n<li><strong>Authentication services</strong>\n<ul>\n<li>Password, <strong>multi-factor authentication (MFA)</strong>, OTP, biometrics, passwordless (FIDO2).</li>\n<li><strong>Single Sign-On (SSO)</strong>: one login for many applications.</li>\n</ul>\n</li>\n<li><strong>Authorization and access control</strong>: role-based (RBAC) and attribute-based (ABAC) policies; least privilege; conditional access (device, location, risk).</li>\n<li><strong>Identity federation</strong>: trust between the Identity Provider (IdP) and Service Providers (SP) using standards: <strong>SAML 2.0, OAuth 2.0, OpenID Connect, WS-Federation</strong>.</li>\n<li><strong>User provisioning and life-cycle management</strong>: automatic creation, update and de-provisioning of accounts across applications (<strong>SCIM</strong>); joiner-mover-leaver workflows; self-service password reset.</li>\n<li><strong>Privileged identity / access management (PIM/PAM)</strong>: control and monitoring of administrator accounts.</li>\n<li><strong>Audit, reporting and compliance</strong>: logs of every login and access, anomaly detection, compliance reports.</li>\n<li><strong>Identity governance</strong>: access reviews, certification and policy enforcement.</li>\n</ol>\n<pre class=\"code lang-text\"><code> Users ──► IDaaS (Directory + MFA + SSO + Policies) ──SAML/OIDC──► SaaS apps, AWS, Intranet\n                     │ SCIM provisioning                 │ Audit logs\n</code></pre>\n<p><strong>Benefits of IDaaS</strong></p>\n<ul>\n<li><strong>Single sign-on</strong>: better user experience, fewer passwords and fewer help-desk resets.</li>\n<li><strong>Stronger security</strong>: MFA, central policies, instant revocation when an employee leaves, risk-based access.</li>\n<li><strong>Lower cost</strong>: no on-premise identity servers to buy and maintain; pay per user.</li>\n<li><strong>Scalability</strong>: easily handles growth to millions of users (customer identity).</li>\n<li><strong>Fast integration</strong>: pre-built connectors for thousands of SaaS applications.</li>\n<li><strong>Compliance and auditing</strong>: central logs make regulatory audits easier.</li>\n<li><strong>Supports remote work, BYOD and Zero-Trust</strong> architecture.</li>\n<li><strong>Always up to date</strong>: the provider handles patches and new authentication methods.</li>\n</ul>\n<p><strong>Challenges:</strong> dependence on the provider's availability, trust and privacy of identity data, and integration with legacy applications.</p>"
+        },
+        {
+          "id": "q53",
+          "marks": 15,
+          "difficulty": "Moderate",
+          "type": "Long answer",
+          "question": "<p>(a) Compare the SaaS and PaaS models.<br />\n(b) Explain the role of Salesforce.com and Force.com in demonstrating PaaS capabilities.</p>",
+          "answer": "<p><strong>(a) SaaS vs PaaS</strong></p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Basis</th>\n<th>SaaS (Software as a Service)</th>\n<th>PaaS (Platform as a Service)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>What is delivered</td>\n<td>A complete, ready-to-use <strong>application</strong></td>\n<td>A <strong>platform</strong> (runtime, middleware, DB, tools) to build and run applications</td>\n</tr>\n<tr>\n<td>Target users</td>\n<td>End users and business users</td>\n<td>Developers</td>\n</tr>\n<tr>\n<td>User manages</td>\n<td>Only their data and settings</td>\n<td>Application code and data</td>\n</tr>\n<tr>\n<td>Provider manages</td>\n<td>Everything</td>\n<td>OS, servers, runtime, middleware, scaling</td>\n</tr>\n<tr>\n<td>Customisation</td>\n<td>Limited (configuration only)</td>\n<td>High; build any custom application</td>\n</tr>\n<tr>\n<td>Technical skill needed</td>\n<td>Very little</td>\n<td>Programming knowledge</td>\n</tr>\n<tr>\n<td>Pricing</td>\n<td>Per user / per month subscription</td>\n<td>Per resource use (compute, storage, requests)</td>\n</tr>\n<tr>\n<td>Examples</td>\n<td>Gmail, Microsoft 365, Salesforce CRM, Zoom</td>\n<td>Google App Engine, Heroku, Azure App Service, Force.com</td>\n</tr>\n<tr>\n<td>Purpose</td>\n<td><em>Use</em> software</td>\n<td><em>Create</em> software</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>(b) Salesforce.com and Force.com</strong></p>\n<ul>\n<li><strong>Salesforce.com</strong> began as a pioneering <strong>SaaS CRM</strong> (sales, service and marketing automation), delivered through the browser on a <strong>multi-tenant</strong> architecture: one code base and database shared securely by thousands of customers. This showed that enterprise software could be delivered entirely as a service.</li>\n<li><strong>Force.com</strong> (now the <strong>Salesforce Platform / Lightning Platform</strong>) is the <strong>PaaS</strong> on which Salesforce's own CRM is built, opened to outside developers. It shows key PaaS capabilities:\n<ol>\n<li><strong>Multi-tenant metadata-driven architecture</strong>: custom applications are stored as metadata, so upgrades never break customisations.</li>\n<li><strong>Database as a service</strong>: custom objects, fields and relationships created without managing database servers.</li>\n<li><strong>Apex</strong>: a Java-like, strongly typed language that runs on Salesforce servers, used for triggers and business logic.</li>\n<li><strong>Visualforce / Lightning components</strong>: frameworks for building custom user interfaces.</li>\n<li><strong>Point-and-click (low-code) tools</strong>: workflows, Process Builder and Flow, for building applications without code.</li>\n<li><strong>Built-in services</strong>: security, user management, reporting, mobile access, APIs (REST/SOAP), integration and automatic scaling.</li>\n<li><strong>AppExchange</strong>: a marketplace to distribute and sell applications built on Force.com.</li>\n</ol>\n</li>\n<li><strong>Significance:</strong> Force.com showed that PaaS lets developers build and deploy business applications <strong>quickly, without any infrastructure</strong>, with security, scalability and upgrades handled by the platform. Its &quot;platform behind a SaaS&quot; model has since been followed by many vendors.</li>\n</ul>"
+        },
+        {
+          "id": "q54",
+          "marks": 15,
+          "difficulty": "Easy",
+          "type": "Long answer",
+          "question": "<p>(a) What is Google App Engine?<br />\n(b) List any four Google cloud services with their functions.</p>",
+          "answer": "<p><strong>(a) Google App Engine (GAE)</strong></p>\n<p>Google App Engine is Google's <strong>fully managed Platform as a Service (PaaS)</strong> for developing and hosting <strong>web applications</strong> in Google's data centres. It was launched in 2008.</p>\n<p><strong>Features</strong></p>\n<ul>\n<li><strong>No server management</strong>: developers upload code; Google handles servers, OS, patching, load balancing and capacity.</li>\n<li><strong>Automatic scaling</strong>: from zero to millions of requests; you pay only for what is used, and there is a free quota.</li>\n<li><strong>Supported languages</strong>: Python, Java, Node.js, Go, PHP, Ruby, .NET (and custom runtimes in the Flexible environment).</li>\n<li><strong>Two environments</strong>: <em>Standard</em> (sandboxed, fast scaling, scales to zero) and <em>Flexible</em> (runs in Docker containers on Compute Engine VMs).</li>\n<li><strong>Integrated services</strong>: Cloud Datastore/Firestore, Cloud SQL, Memcache, Task Queues, Cron jobs, Cloud Storage, and user authentication.</li>\n<li><strong>Versioning and traffic splitting</strong>: deploy several versions and split traffic for A/B testing.</li>\n<li><strong>Built-in monitoring and logging</strong> (Cloud Logging, Cloud Monitoring).</li>\n</ul>\n<p><strong>Typical use:</strong> websites, mobile back ends, REST APIs and SaaS products.</p>\n<p><strong>(b) Four Google Cloud services</strong></p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Service</th>\n<th>Category</th>\n<th>Function</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Google Compute Engine</strong></td>\n<td>IaaS</td>\n<td>Virtual machines on Google's infrastructure, with custom machine types and live migration</td>\n</tr>\n<tr>\n<td><strong>Google Cloud Storage</strong></td>\n<td>Storage</td>\n<td>Durable, scalable object storage for files, backups, images and video (Standard, Nearline, Coldline, Archive classes)</td>\n</tr>\n<tr>\n<td><strong>BigQuery</strong></td>\n<td>Analytics</td>\n<td>Serverless data warehouse that runs SQL queries over terabytes or petabytes in seconds</td>\n</tr>\n<tr>\n<td><strong>Cloud SQL</strong></td>\n<td>Database</td>\n<td>Managed MySQL, PostgreSQL and SQL Server databases</td>\n</tr>\n<tr>\n<td><strong>Google Kubernetes Engine (GKE)</strong></td>\n<td>Containers</td>\n<td>Managed Kubernetes for deploying and scaling containerised applications</td>\n</tr>\n<tr>\n<td><strong>Cloud Functions / Cloud Run</strong></td>\n<td>Serverless</td>\n<td>Run code or containers in response to events or HTTP requests without managing servers</td>\n</tr>\n<tr>\n<td><strong>Cloud Pub/Sub</strong></td>\n<td>Messaging</td>\n<td>Asynchronous messaging between services</td>\n</tr>\n<tr>\n<td><strong>Vertex AI</strong></td>\n<td>AI/ML</td>\n<td>Build, train and deploy machine-learning models</td>\n</tr>\n</tbody>\n</table></div>\n<p>(Any four are enough.)</p>"
+        },
+        {
+          "id": "q55",
+          "marks": 15,
+          "difficulty": "Hard",
+          "type": "Long answer",
+          "question": "<p>Explain Service-Oriented Architecture in detail: message-based transactions, the SOA protocol stack, the Enterprise Service Bus, event-driven SOA and service catalogues.</p>",
+          "answer": "<p><strong>SOA</strong> builds applications from <strong>loosely coupled, reusable services</strong> that communicate over a network through <strong>standard messages and interfaces</strong>. Clouds deliver XaaS on these principles.</p>\n<p><strong>1. Message-based transactions</strong>\nServices do not call each other's code directly. They <strong>exchange messages</strong>:</p>\n<ul>\n<li>A <strong>consumer</strong> sends a <strong>request message</strong> (e.g. a SOAP/XML or JSON document) to the provider's endpoint.</li>\n<li>The <strong>provider</strong> processes it and returns a <strong>response message</strong>.</li>\n<li>Messages can be <strong>synchronous</strong> (request and wait) or <strong>asynchronous</strong> (send and continue; the reply comes later through a queue).</li>\n<li><strong>Message-oriented middleware</strong> (queues such as JMS, AMQP, Amazon SQS) gives reliable, ordered and persistent delivery even if a service is temporarily down.</li>\n</ul>\n<p>A business <strong>transaction</strong> may span several services (order → payment → shipping). Its consistency is kept with standards such as WS-Transaction or with compensating actions.</p>\n<p><strong>2. SOA protocol stack (web services stack)</strong></p>\n<pre class=\"code lang-text\"><code> ┌──────────────────────────────────────────────────────────┐\n │ Composition / Orchestration : BPEL (business processes)   │\n ├──────────────────────────────────────────────────────────┤\n │ Quality of service : WS-Security, WS-ReliableMessaging,   │\n │                      WS-Transaction, WS-Policy            │\n ├──────────────────────────────────────────────────────────┤\n │ Discovery      : UDDI (registry)                          │\n │ Description    : WSDL (interface), XML Schema (data)      │\n │ Messaging      : SOAP (XML envelope) / REST               │\n │ Data format    : XML, JSON                                │\n │ Transport      : HTTP/HTTPS, SMTP, JMS, TCP               │\n └──────────────────────────────────────────────────────────┘\n</code></pre>\n<ul>\n<li><strong>Transport</strong> carries the messages.</li>\n<li><strong>SOAP</strong> defines the XML message envelope (header and body). <strong>REST</strong> is a lighter alternative using HTTP verbs and JSON.</li>\n<li><strong>WSDL</strong> describes what a service does and how to call it.</li>\n<li><strong>UDDI</strong> is a registry for publishing and finding services.</li>\n<li><strong>WS-*</strong> standards add security, reliability and transactions.</li>\n<li><strong>BPEL</strong> composes services into business processes.</li>\n</ul>\n<p><strong>3. Enterprise Service Bus (ESB)</strong>\nMiddleware that acts as a <strong>central communication backbone</strong> connecting all services:</p>\n<ul>\n<li><strong>Routing</strong>: delivers messages to the correct service (content-based routing).</li>\n<li><strong>Transformation</strong>: converts formats and protocols (XML ↔ JSON, SOAP ↔ REST).</li>\n<li><strong>Mediation and orchestration</strong>: coordinates calls across services.</li>\n<li><strong>Security, monitoring and logging</strong> in one place.</li>\n</ul>\n<p>Services connect only to the bus, not to each other, which reduces point-to-point coupling. <em>Examples:</em> MuleSoft, Apache ServiceMix, IBM App Connect, Azure Service Bus.</p>\n<p><strong>4. Event-driven SOA (SOA 2.0)</strong>\nServices also react to <strong>events</strong>: significant changes in state, such as &quot;order placed&quot; or &quot;stock low&quot;. Producers <strong>publish</strong> events to a broker or bus, and any interested consumers <strong>subscribe</strong> and react asynchronously.</p>\n<ul>\n<li>Very loose coupling: producers don't know the consumers.</li>\n<li>Real-time responsiveness and easy extensibility (add a new subscriber without touching the producer).</li>\n<li><em>Examples:</em> Apache Kafka, Amazon SNS/EventBridge, Google Pub/Sub.</li>\n</ul>\n<p><strong>5. Service catalogues</strong>\nA <strong>catalogue (registry or repository)</strong> lists all available services with their descriptions, interfaces, owners, versions, SLAs and prices. It supports <strong>discovery and reuse</strong>, governance (only approved services are used), and <strong>self-service provisioning</strong> in clouds, where users order services from a portal.</p>\n<p><strong>Benefits of SOA in the cloud:</strong> reuse, agility, interoperability across platforms, scalability, and easier integration of SaaS with enterprise systems.</p>"
+        },
+        {
+          "id": "q56",
+          "marks": 5,
+          "difficulty": "Hard",
+          "type": "Short answer",
+          "question": "<p>Critically analyse how Service Oriented Architecture (SOA) principles influence modern cloud-native application development.</p>",
+          "answer": "<p><strong>SOA</strong> designs software as a set of <strong>loosely coupled, reusable services</strong> that communicate over a network through well-defined interfaces. Cloud-native development (microservices, containers, serverless) is largely an evolution of these principles.</p>\n<p><strong>SOA principle → cloud-native influence</strong></p>\n<ul>\n<li><strong>Loose coupling</strong> → microservices are deployed, scaled and updated independently.</li>\n<li><strong>Standardised service contracts</strong> → REST/gRPC APIs with OpenAPI specifications.</li>\n<li><strong>Reusability and composability</strong> → applications are assembled from reusable services and managed cloud services (auth, queue, storage).</li>\n<li><strong>Service abstraction</strong> → internal implementation is hidden behind APIs, so teams can use different languages or databases.</li>\n<li><strong>Discoverability</strong> → service registries and service meshes (Consul, Istio), and API gateways.</li>\n<li><strong>Statelessness</strong> → stateless services enable horizontal auto-scaling in Kubernetes and serverless.</li>\n<li><strong>Message-based / event-driven integration</strong> → event buses (Kafka, Pub/Sub, EventBridge).</li>\n</ul>\n<p><strong>Critical view</strong></p>\n<ul>\n<li>Classic SOA relied on a heavy <strong>ESB</strong> and SOAP/WS-*, which became bottlenecks. Cloud-native replaced them with lightweight APIs and decentralised governance.</li>\n<li>Fine-grained services bring new problems: <strong>distributed complexity</strong>, network latency, data consistency, observability and higher operational overhead.</li>\n<li>Poorly designed services lead to a &quot;distributed monolith&quot;.</li>\n</ul>\n<p><strong>Conclusion:</strong> SOA supplied the conceptual foundation (service orientation, contracts, reuse). Cloud-native applies it in a lighter, automated and scalable form, but it needs mature DevOps practice to manage the complexity.</p>"
+        },
+        {
+          "id": "q57",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Describe the role of hypervisors in cloud computing. Distinguish between Type 1 and Type 2 hypervisors with examples.</p>",
+          "answer": "<p><strong>Role of hypervisors in the cloud</strong></p>\n<p>A hypervisor (VMM) virtualises physical hardware so that <strong>many isolated virtual machines</strong> can run on one server. In the cloud it enables:</p>\n<ul>\n<li><strong>Resource pooling and multi-tenancy</strong>: many customers share hardware securely.</li>\n<li><strong>Rapid provisioning</strong>: VMs are created in minutes from images.</li>\n<li><strong>Elasticity</strong>: VMs are added or resized on demand.</li>\n<li><strong>Isolation and security</strong> between tenants.</li>\n<li><strong>Live migration</strong> for maintenance and load balancing, plus <strong>snapshots</strong> for backup.</li>\n<li><strong>Better hardware use</strong>, which lowers cost.</li>\n</ul>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Type 1 (bare-metal)</th>\n<th>Type 2 (hosted)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Runs directly on the hardware</td>\n<td>Runs as an application on a host OS</td>\n</tr>\n<tr>\n<td>High performance, low overhead</td>\n<td>Lower performance (extra OS layer)</td>\n</tr>\n<tr>\n<td>More secure, highly scalable</td>\n<td>Less secure, limited scalability</td>\n</tr>\n<tr>\n<td>Used in data centres and the cloud</td>\n<td>Used on desktops, for testing and learning</td>\n</tr>\n<tr>\n<td><strong>Examples:</strong> VMware ESXi, Microsoft Hyper-V, Xen, KVM</td>\n<td><strong>Examples:</strong> Oracle VirtualBox, VMware Workstation, Parallels Desktop</td>\n</tr>\n</tbody>\n</table></div>"
+        },
+        {
+          "id": "q58",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>Define Service Oriented Architecture (SOA) and mention its basic components.</p>",
+          "answer": "<p><strong>SOA</strong> is an architectural style in which an application is built from <strong>independent, loosely coupled, reusable services</strong>. Each service performs a specific business function and communicates with others through <strong>standard, platform-independent interfaces and protocols</strong> (SOAP, REST, XML, JSON) over a network.</p>\n<p><strong>Basic components</strong></p>\n<ol>\n<li><strong>Service provider</strong>: creates the service, publishes its description and hosts it.</li>\n<li><strong>Service consumer (requester)</strong>: finds and calls the service.</li>\n<li><strong>Service registry (broker)</strong>: a directory where services are published and discovered (e.g. <strong>UDDI</strong>).</li>\n<li><strong>Service contract / description</strong>: the interface definition (e.g. <strong>WSDL</strong>) that states operations, inputs, outputs and policies.</li>\n<li><strong>Messages / communication protocol</strong>: SOAP or REST messages that carry data.</li>\n<li><strong>Enterprise Service Bus (ESB)</strong>: optional middleware for routing, transformation and integration.</li>\n</ol>\n<pre class=\"code lang-text\"><code>   Service Registry (UDDI)\n      ▲ publish      │ find\n      │              ▼\n Service Provider ◄──bind/invoke── Service Consumer\n         (WSDL contract, SOAP/REST messages)\n</code></pre>\n<p><strong>SOA principles:</strong> loose coupling, reusability, abstraction, composability, statelessness and discoverability.</p>"
+        },
+        {
+          "id": "q59",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>State the characteristics of SaaS. What are Open SaaS and SOA? Give examples of SaaS platforms.</p>",
+          "answer": "<p><strong>Characteristics of SaaS</strong></p>\n<ul>\n<li>Software is <strong>hosted by the provider</strong> and accessed over the Internet, usually through a browser.</li>\n<li><strong>Multi-tenant</strong>: one instance or code base serves many customers, with their data kept separate.</li>\n<li><strong>Subscription or pay-per-use</strong> pricing, with no licence purchase or installation.</li>\n<li><strong>Automatic updates and patches</strong>, handled by the provider. Every user is on the latest version.</li>\n<li><strong>Accessible from anywhere</strong> on any device. Scalable on demand.</li>\n<li>Offers <strong>configuration</strong> (settings, branding, workflows) rather than deep code customisation.</li>\n<li>Exposes <strong>APIs</strong> so it can be integrated with other systems.</li>\n</ul>\n<p><strong>Open SaaS:</strong> SaaS built on <strong>open-source software</strong> and open standards. Examples include hosted SugarCRM, WordPress.com, Nextcloud and Zimbra. Benefits: lower cost, transparency, freedom to customise or self-host, and less vendor lock-in.</p>\n<p><strong>SaaS and SOA:</strong> SaaS applications are often built using <strong>Service-Oriented Architecture</strong>: the application is a collection of loosely coupled services with standard interfaces (SOAP/REST). This lets SaaS functions be <strong>reused, combined (mashups) and integrated</strong> with other applications and enterprise systems. For example, Salesforce exposes its CRM functions as web services.</p>\n<p><strong>Examples of SaaS platforms:</strong> Salesforce CRM, Google Workspace (Gmail, Docs), Microsoft 365, Zoho, Dropbox, Zoom, Slack, ServiceNow.</p>"
+        },
+        {
+          "id": "q60",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Explain application development on PaaS. What are PaaS application frameworks? Give examples.</p>",
+          "answer": "<p><strong>Application development on PaaS</strong>\nIn PaaS, the provider supplies the complete environment: <strong>OS, language runtime, web server, database, middleware, scaling and monitoring</strong>. The developer's workflow becomes:</p>\n<ol>\n<li>Write the code using the platform's supported languages and SDK.</li>\n<li>Test locally (with an emulator or local SDK).</li>\n<li><strong>Deploy</strong> with a single command or a Git push.</li>\n<li>The platform automatically <strong>provisions, load-balances, scales and patches</strong> the application.</li>\n<li>Monitor through the platform's dashboards and logs.</li>\n</ol>\n<p><strong>PaaS application frameworks</strong> are the libraries, runtimes and tools a PaaS offers to build applications quickly. They include data-storage APIs, user authentication, queues, caching, mail, scheduled tasks and UI builders.</p>\n<p><strong>Examples</strong></p>\n<ul>\n<li><strong>Google App Engine:</strong> Python, Java, Node.js, Go and PHP runtimes; Datastore/Firestore; task queues; cron jobs.</li>\n<li><strong>Force.com (Salesforce Platform):</strong> the <strong>Apex</strong> language, <strong>Visualforce and Lightning</strong> UI frameworks, point-and-click (low-code) builders, and a built-in database and workflows.</li>\n<li><strong>Microsoft Azure App Service:</strong> .NET, Java, Node and Python, with deployment slots and auto-scaling.</li>\n<li><strong>Heroku:</strong> a buildpack-based framework; <code>git push heroku main</code> deploys; add-ons for databases and caching.</li>\n<li><strong>AWS Elastic Beanstalk, Red Hat OpenShift, Cloud Foundry.</strong></li>\n</ul>\n<p><strong>Advantages:</strong> faster development, no server administration, built-in scalability, and lower cost.\n<strong>Drawbacks:</strong> less control, platform-specific APIs (lock-in), and limits on languages and configuration.</p>"
+        },
+        {
+          "id": "q61",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>What are cloud APIs? Explain their types with examples.</p>",
+          "answer": "<p>A <strong>cloud API</strong> is a programming interface through which applications and users <strong>request and control cloud services programmatically</strong>: creating VMs, storing files, querying databases, sending messages and so on. Most are <strong>RESTful</strong> (HTTP verbs plus JSON). Some are SOAP/XML. They are secured with API keys, OAuth tokens or signed requests, and wrapped by SDKs and command-line tools.</p>\n<p><strong>Types of cloud APIs</strong></p>\n<ol>\n<li><strong>Infrastructure (IaaS) APIs</strong>: provision and manage compute, storage and network.\n<em>Example:</em> AWS EC2 <code>RunInstances</code>; the OpenStack Nova API.</li>\n<li><strong>Platform (PaaS) APIs</strong>: use platform services such as databases, queues, caches and authentication.\n<em>Example:</em> Google App Engine Datastore API, Azure Service Bus API.</li>\n<li><strong>Software (SaaS) APIs</strong>: integrate with applications.\n<em>Example:</em> the Salesforce REST API, Gmail API, Google Maps API.</li>\n<li><strong>Cross-platform / vendor-neutral APIs</strong>: one API for many clouds, to avoid lock-in.\n<em>Example:</em> <strong>Simple Cloud API</strong> (Zend), <strong>Apache jclouds</strong>, <strong>Apache Libcloud</strong>, Terraform providers.</li>\n</ol>\n<pre class=\"code lang-text\"><code> PUT https://my-bucket.s3.amazonaws.com/report.pdf      ← store an object (S3 REST API)\n GET https://www.googleapis.com/drive/v3/files         ← list Drive files\n</code></pre>\n<p><strong>Importance:</strong> automation (infrastructure as code), integration between services, building cloud-native and mobile applications, and DevOps pipelines.</p>"
+        },
+        {
+          "id": "q62",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Analyse how SQL Azure supports scalable database solutions.</p>",
+          "answer": "<p>SQL Azure (Azure SQL Database) is a <strong>fully managed relational DBaaS</strong>. It scales compute and storage up or down on demand (elastic pools, serverless tier, Hyperscale up to 100 TB), with read replicas, sharding, automatic backups and high availability, all without managing servers.</p>"
+        },
+        {
+          "id": "q63",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Analyse why API integration is vital in cloud application development.</p>",
+          "answer": "<p>APIs let cloud applications <strong>connect to and reuse services</strong> (storage, payments, maps, AI, authentication), automate provisioning and integrate with other systems. This makes applications modular, interoperable and faster to build.</p>"
+        },
+        {
+          "id": "q64",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Explain how virtualization supports multi-tenancy in the cloud.</p>",
+          "answer": "<p>Virtualization creates <strong>isolated virtual machines or containers</strong> on shared physical hardware. Each tenant gets its own secure, separate environment while the hardware is shared efficiently, and that is multi-tenancy.</p>"
+        },
+        {
+          "id": "q65",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What distinguishes PaaS from SaaS?</p>",
+          "answer": "<p><strong>PaaS</strong> gives developers a <em>platform to build and deploy</em> their own applications. <strong>SaaS</strong> gives end users a <em>finished application to use</em>.</p>"
+        },
+        {
+          "id": "q66",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is the function of an Application Delivery Controller?</p>",
+          "answer": "<p>An <strong>ADC</strong> is an advanced load balancer that sits in front of application servers. It <strong>distributes traffic</strong> and also provides SSL offloading, caching, compression, health checks and application firewall protection.</p>"
+        },
+        {
+          "id": "q67",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>Mention any two types of virtualization.</p>",
+          "answer": "<p><strong>Server (hardware) virtualization</strong> and <strong>storage virtualization</strong>. (Others: network, desktop, application and OS-level virtualization.)</p>"
+        },
+        {
+          "id": "q68",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Give one example of a Google cloud service.</p>",
+          "answer": "<p><strong>Google App Engine</strong> (or Compute Engine, BigQuery, Cloud Storage).</p>"
+        },
+        {
+          "id": "q69",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>What does OVF stand for?</p>",
+          "answer": "<p><strong>Open Virtualization Format</strong></p>"
+        },
+        {
+          "id": "q70",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>What is the basic concept of PaaS?</p>",
+          "answer": "<p>The provider supplies a complete <strong>development and deployment platform</strong> (runtime, OS, database, tools) over the Internet, so developers only write and deploy code, without managing infrastructure.</p>"
+        },
+        {
+          "id": "q71",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Which language is used to describe the interface of a SOAP web service?</p>",
+          "answer": "<p><strong>WSDL</strong> (Web Services Description Language).</p>"
+        },
+        {
+          "id": "q72",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is an Enterprise Service Bus (ESB)?</p>",
+          "answer": "<p><strong>Middleware that connects services through a common bus</strong>, handling message routing, transformation, mediation and security. Services do not need point-to-point links with each other.</p>"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Virtualization, mobility and AWS",
+      "color": "#c98300",
+      "questions": [
+        {
+          "id": "q73",
+          "marks": 15,
+          "difficulty": "Moderate",
+          "type": "Long answer",
+          "question": "<p>Explain the different mobility patterns used in virtualization, with suitable examples.</p>",
+          "answer": "<p><strong>Mobility patterns</strong> describe the ways a workload (an operating system together with its applications and data) can be <strong>moved between physical machines, virtual machines, data centres and clouds</strong>. Virtualization makes this possible because a VM is just a set of files that can be copied, converted and started elsewhere. The patterns are named <strong>Source-to-Destination</strong> (P = physical, V = virtual, D = data centre, C = cloud).</p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Pattern</th>\n<th>Meaning</th>\n<th>Example / use</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>P2V</strong> (Physical to Virtual)</td>\n<td>Convert a physical server into a VM</td>\n<td>Consolidating 20 old physical servers into VMs on 2 ESXi hosts using VMware vCenter Converter or Microsoft Disk2VHD</td>\n</tr>\n<tr>\n<td><strong>V2V</strong> (Virtual to Virtual)</td>\n<td>Move or convert a VM from one hypervisor or host to another</td>\n<td>Converting a VMware VMDK to Hyper-V VHDX; vMotion live migration between hosts</td>\n</tr>\n<tr>\n<td><strong>V2P</strong> (Virtual to Physical)</td>\n<td>Move a VM back onto a physical server</td>\n<td>A licence or performance need, or troubleshooting hardware-dependent software</td>\n</tr>\n<tr>\n<td><strong>P2P</strong> (Physical to Physical)</td>\n<td>Move an OS and applications from one physical machine to another</td>\n<td>Hardware refresh or server upgrade</td>\n</tr>\n<tr>\n<td><strong>D2C</strong> (Data centre to Cloud)</td>\n<td>Move workloads from an on-premise data centre to a public cloud</td>\n<td>Migrating ERP VMs to AWS EC2 with AWS Application Migration Service, or to Azure with Azure Migrate</td>\n</tr>\n<tr>\n<td><strong>C2C</strong> (Cloud to Cloud)</td>\n<td>Move workloads between cloud providers or regions</td>\n<td>Moving from AWS to Azure to avoid lock-in or reduce cost</td>\n</tr>\n<tr>\n<td><strong>C2D</strong> (Cloud to Data centre)</td>\n<td>Bring workloads back from the cloud to on-premise (repatriation)</td>\n<td>Moving data back for compliance or cost reasons</td>\n</tr>\n<tr>\n<td><strong>D2D</strong> (Data centre to Data centre)</td>\n<td>Move between two data centres</td>\n<td>Data-centre consolidation, disaster-recovery site replication</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>Key techniques and tools</strong></p>\n<ul>\n<li><strong>Cold migration</strong>: the VM is shut down, then moved.</li>\n<li><strong>Live (hot) migration</strong>: the VM keeps running while its memory and state are copied (VMware vMotion, Hyper-V Live Migration, KVM live migration). There is almost no downtime.</li>\n<li><strong>Storage migration</strong>: moving virtual disks (Storage vMotion).</li>\n<li><strong>Standard formats</strong>: <strong>OVF/OVA</strong> packages make VMs portable across hypervisors.</li>\n</ul>\n<p><strong>Why mobility patterns matter</strong></p>\n<ul>\n<li>Server consolidation and better hardware use (P2V).</li>\n<li>Load balancing and maintenance without downtime (V2V live migration).</li>\n<li>Disaster recovery and business continuity (D2D, D2C).</li>\n<li>Cloud adoption and hybrid strategies (D2C, C2D).</li>\n<li>Avoiding vendor lock-in (C2C).</li>\n</ul>\n<p><strong>Challenges:</strong> driver and format incompatibility, network bandwidth for large VMs, downtime, licensing, and data consistency during the move.</p>"
+        },
+        {
+          "id": "q74",
+          "marks": 15,
+          "difficulty": "Hard",
+          "type": "Long answer",
+          "question": "<p>Describe the main components and services of Amazon Web Services (AWS).</p>",
+          "answer": "<p><strong>Amazon Web Services (AWS)</strong>, launched in 2006, is the largest public cloud platform. It offers 200+ on-demand services with pay-as-you-go pricing from a global infrastructure.</p>\n<p><strong>1. Global infrastructure (foundation)</strong></p>\n<ul>\n<li><strong>Regions</strong>: separate geographic areas (e.g. <code>ap-south-1</code> Mumbai).</li>\n<li><strong>Availability Zones (AZs)</strong>: one or more isolated data centres within a region, for high availability.</li>\n<li><strong>Edge locations</strong>: points of presence for CloudFront (CDN) and Route 53.</li>\n</ul>\n<p><strong>2. Compute</strong></p>\n<ul>\n<li><strong>Amazon EC2 (Elastic Compute Cloud)</strong>: resizable virtual servers (instances) of many types; uses AMIs (Amazon Machine Images).</li>\n<li><strong>EC2 Auto Scaling</strong>: adds or removes instances automatically with demand.</li>\n<li><strong>AWS Lambda</strong>: serverless functions triggered by events, billed per millisecond.</li>\n<li><strong>Elastic Beanstalk</strong>: PaaS-like deployment of web applications.</li>\n<li><strong>ECS / EKS / Fargate</strong>: container services.</li>\n</ul>\n<p><strong>3. Storage</strong></p>\n<ul>\n<li><strong>Amazon S3 (Simple Storage Service)</strong>: object storage in buckets, with 99.999999999% (11 nines) durability.</li>\n<li><strong>Amazon EBS (Elastic Block Store)</strong>: block volumes attached to EC2.</li>\n<li><strong>Amazon EFS</strong>: shared file system.</li>\n<li><strong>S3 Glacier</strong>: low-cost archival storage.</li>\n</ul>\n<p><strong>4. Database</strong></p>\n<ul>\n<li><strong>Amazon RDS</strong>: managed relational databases (MySQL, PostgreSQL, Oracle, SQL Server, MariaDB).</li>\n<li><strong>Amazon Aurora</strong>: high-performance cloud-native relational database.</li>\n<li><strong>Amazon DynamoDB</strong>: serverless NoSQL key-value database.</li>\n<li><strong>Amazon Redshift</strong>: data warehouse. <strong>ElastiCache</strong>: in-memory cache.</li>\n</ul>\n<p><strong>5. Networking and content delivery</strong></p>\n<ul>\n<li><strong>Amazon VPC</strong>: an isolated virtual network with subnets, route tables and security groups.</li>\n<li><strong>Elastic Load Balancing (ELB)</strong>: Application, Network and Gateway load balancers.</li>\n<li><strong>Amazon Route 53</strong>: DNS service. <strong>CloudFront</strong>: CDN. <strong>Direct Connect</strong>: private link to AWS.</li>\n</ul>\n<p><strong>6. Security, identity and compliance</strong></p>\n<ul>\n<li><strong>AWS IAM</strong>: users, groups, roles and policies. <strong>KMS</strong>: key management. <strong>AWS Shield / WAF</strong>: DDoS and web-application protection. <strong>Cognito</strong>: user sign-in for applications.</li>\n</ul>\n<p><strong>7. Management and monitoring</strong></p>\n<ul>\n<li><strong>CloudWatch</strong>: metrics, logs and alarms. <strong>CloudTrail</strong>: audit of API calls. <strong>CloudFormation</strong>: infrastructure as code. <strong>AWS Config</strong>, <strong>Systems Manager</strong>.</li>\n</ul>\n<p><strong>8. Application integration and messaging</strong></p>\n<ul>\n<li><strong>SQS</strong> (Simple Queue Service), <strong>SNS</strong> (Simple Notification Service), <strong>EventBridge</strong>, <strong>Step Functions</strong>.</li>\n</ul>\n<p><strong>9. Analytics, AI/ML and others</strong></p>\n<ul>\n<li><strong>EMR</strong> (Hadoop/Spark), <strong>Athena</strong>, <strong>Kinesis</strong> (streaming), <strong>SageMaker</strong> (machine learning), <strong>Bedrock</strong> (generative AI), IoT Core and more.</li>\n</ul>\n<pre class=\"code lang-text\"><code> Users → Route 53 → CloudFront → ELB → EC2 Auto Scaling group (in VPC)\n                                        ├─► RDS / DynamoDB\n                                        └─► S3 (static files)\n                 IAM · CloudWatch · CloudTrail (across all)\n</code></pre>\n<p><strong>Benefits:</strong> a massive global scale, broad service range, pay-per-use, high availability across AZs, and a strong security and compliance portfolio.</p>"
+        },
+        {
+          "id": "q75",
+          "marks": 15,
+          "difficulty": "Easy",
+          "type": "Long answer",
+          "question": "<p>Define virtualization. Explain any three types of virtualization techniques used in cloud computing.</p>",
+          "answer": "<p><strong>Virtualization</strong> is the technology that creates <strong>virtual (software-based) versions of physical computing resources</strong> (servers, storage, networks, operating systems, desktops), so that <strong>several isolated virtual environments run on one physical system</strong>. A software layer called the <strong>hypervisor</strong> abstracts the hardware and divides it among virtual machines. Virtualization is the <strong>foundation of cloud computing</strong>: it enables resource pooling, multi-tenancy, elasticity and rapid provisioning.</p>\n<p><strong>Benefits:</strong> better hardware use, lower cost, isolation, easy backup and migration, faster provisioning, and disaster recovery.</p>\n<p><strong>Three types of virtualization</strong></p>\n<p><strong>1. Server (hardware) virtualization</strong></p>\n<p>One physical server is divided into many virtual machines, each with its own OS and applications, managed by a hypervisor.</p>\n<ul>\n<li><strong>Full virtualization</strong>: the guest OS runs unmodified; the hypervisor fully emulates the hardware, using binary translation or hardware assistance (Intel VT-x, AMD-V). <em>Examples:</em> VMware ESXi, Hyper-V, KVM.</li>\n<li><strong>Para-virtualization</strong>: the guest OS is modified to talk to the hypervisor through <em>hypercalls</em>, which is faster. <em>Example:</em> Xen.</li>\n<li><strong>OS-level virtualization (containers)</strong>: many isolated user spaces share one OS kernel. <em>Examples:</em> Docker, LXC.</li>\n</ul>\n<p><em>Cloud use:</em> Amazon EC2 and Azure VMs.</p>\n<p><strong>2. Storage virtualization</strong></p>\n<p>Physical storage from many devices (disks, SAN, NAS) is <strong>pooled into one logical storage resource</strong>, managed centrally and allocated as virtual disks or volumes.</p>\n<ul>\n<li>Block-level (SAN) and file-level (NAS) virtualization; thin provisioning; snapshots and replication.</li>\n<li><em>Examples:</em> VMware vSAN, Amazon EBS and S3, Ceph.</li>\n</ul>\n<p><em>Benefit:</em> easy capacity expansion, higher use of storage, simpler backup.</p>\n<p><strong>3. Network virtualization</strong></p>\n<p>Physical network resources (switches, routers, links) are combined, or divided, into <strong>independent virtual networks</strong> defined in software.</p>\n<ul>\n<li>VLANs, virtual switches, <strong>SDN (Software-Defined Networking)</strong>, which separates the control plane from the data plane, and <strong>NFV</strong> (firewalls and load balancers as software).</li>\n<li><em>Examples:</em> VMware NSX, Amazon VPC, OpenFlow.</li>\n</ul>\n<p><em>Benefit:</em> isolated tenant networks, fast reconfiguration and security segmentation.</p>\n<p><strong>Other types (for reference):</strong></p>\n<ul>\n<li><strong>Desktop virtualization (VDI)</strong>: desktops run on servers and are accessed remotely (Citrix, Amazon WorkSpaces).</li>\n<li><strong>Application virtualization</strong>: applications run in isolation from the OS (App-V, ThinApp).</li>\n<li><strong>Data virtualization</strong> and <strong>memory virtualization</strong>.</li>\n</ul>"
+        },
+        {
+          "id": "q76",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>(a) Explain the concept of mobility patterns in virtualization.<br />\n(b) Discuss the significance of P2V and V2V migrations in cloud environments.</p>",
+          "answer": "<p><strong>(a) Mobility patterns</strong></p>\n<p>Mobility patterns are the standard <strong>ways of moving workloads</strong> (OS plus applications plus data) between physical and virtual platforms, data centres and clouds. They are named source-to-destination: <strong>P2V, V2V, V2P, P2P, D2C, C2C, C2D and D2D</strong>. Virtualization makes workloads portable because a VM is just a set of files, packaged in formats such as <strong>OVF</strong>.</p>\n<p><strong>(b) P2V and V2V</strong></p>\n<p><strong>P2V (Physical to Virtual)</strong> converts a running physical server's disks, OS and applications into a VM image.</p>\n<ul>\n<li><strong>Server consolidation</strong>: many under-used physical servers become VMs on fewer hosts, saving hardware, power and space.</li>\n<li>It is the <strong>first step of cloud migration</strong>: legacy servers become VMs that can then be uploaded to the cloud.</li>\n<li>It extends the life of legacy applications and makes them easy to back up and recover.</li>\n<li><em>Tools:</em> VMware vCenter Converter, Disk2VHD, AWS Application Migration Service.</li>\n</ul>\n<p><strong>V2V (Virtual to Virtual)</strong> moves or converts a VM between hosts or hypervisors (e.g. VMware to Hyper-V or KVM), or between clouds.</p>\n<ul>\n<li><strong>Live migration</strong> (vMotion) gives zero-downtime maintenance and load balancing.</li>\n<li><strong>Interoperability</strong> across hypervisors and providers, which avoids lock-in.</li>\n<li><strong>Disaster recovery</strong> and data-centre or cloud migration.</li>\n</ul>\n<p>Together, P2V and V2V make cloud adoption faster, cheaper and less risky.</p>"
+        },
+        {
+          "id": "q77",
+          "marks": 5,
+          "difficulty": "Hard",
+          "type": "Short answer",
+          "question": "<p>What is load balancing in cloud computing? Why is it important?</p>",
+          "answer": "<p><strong>Load balancing</strong> is the method of <strong>distributing incoming traffic or workloads evenly across several servers, VMs or containers</strong>, so that no single resource is overloaded and every request is served efficiently. A load balancer (hardware, software or a managed cloud service) sits in front of the server pool and routes each request with an algorithm such as <strong>round robin, least connections, weighted or IP hash</strong>, while <strong>health checks</strong> skip failed servers. It works at <strong>Layer 4</strong> (TCP/UDP) or <strong>Layer 7</strong> (HTTP).</p>\n<p><em>Examples:</em> AWS Elastic Load Balancing, Google Cloud Load Balancing, Azure Load Balancer, NGINX, HAProxy.</p>\n<p><strong>Why it is important</strong></p>\n<ol>\n<li><strong>High availability and fault tolerance</strong>: traffic moves to healthy servers when one fails.</li>\n<li><strong>Scalability</strong>: works with auto-scaling to spread load over newly added instances.</li>\n<li><strong>Performance</strong>: lower response time and higher throughput.</li>\n<li><strong>Efficient resource use</strong>: avoids idle and overloaded servers, which saves cost.</li>\n<li><strong>Maintenance without downtime</strong>: servers can be taken out of rotation for updates.</li>\n<li><strong>Security</strong>: hides back-end servers, offloads SSL and absorbs DDoS traffic.</li>\n<li><strong>Global reach</strong>: geo-based routing sends users to the nearest region.</li>\n</ol>"
+        },
+        {
+          "id": "q78",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>Explain the concept of virtualization and mention its different types.</p>",
+          "answer": "<p><strong>Virtualization</strong> is the creation of a <strong>virtual version of a physical resource</strong> (server, storage, network, OS or desktop) using software. A <strong>hypervisor</strong> sits between the hardware and the virtual machines and allocates CPU, memory, storage and I/O to each VM. Each VM behaves like an independent computer with its own OS, isolated from the others, even though they share the same hardware.</p>\n<p><strong>Why it matters for the cloud:</strong> it enables resource pooling, multi-tenancy, rapid provisioning, elasticity, live migration and high hardware use, which lowers cost.</p>\n<p><strong>Types of virtualization</strong></p>\n<ol>\n<li><strong>Server / hardware virtualization</strong>: full, para-virtualization and hardware-assisted (VMware ESXi, Xen, KVM).</li>\n<li><strong>Storage virtualization</strong>: pooling physical storage into logical volumes (SAN, vSAN, Amazon EBS).</li>\n<li><strong>Network virtualization</strong>: virtual networks, VLANs, SDN, NFV (VMware NSX, Amazon VPC).</li>\n<li><strong>Desktop virtualization (VDI)</strong>: remote virtual desktops (Citrix, Amazon WorkSpaces).</li>\n<li><strong>Application virtualization</strong>: applications run isolated from the OS (Microsoft App-V).</li>\n<li><strong>OS-level virtualization / containers</strong>: Docker, LXC.</li>\n<li><strong>Data virtualization</strong> and <strong>memory virtualization</strong>.</li>\n</ol>"
+        },
+        {
+          "id": "q79",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Explain the following types of virtualization: access, application, CPU and storage virtualization.</p>",
+          "answer": "<p><strong>1. Access virtualization</strong>\nLets a user <strong>reach cloud applications and desktops from any device and any location</strong>, regardless of where the application runs. The access layer hides the server's location and type from the client. <em>Examples:</em> Citrix Virtual Apps/Desktops, VMware Horizon, Microsoft Remote Desktop Services and Amazon WorkSpaces, where a thin client or browser shows a remotely running desktop.</p>\n<p><strong>2. Application virtualization</strong>\nAn application is <strong>separated from the underlying OS</strong> and runs in an isolated container or sandbox, or is streamed from a server. It does not need a normal installation and does not conflict with other applications. <em>Examples:</em> Microsoft App-V, VMware ThinApp, and Java's JVM, which runs the same bytecode on any OS.</p>\n<p><strong>3. CPU virtualization</strong>\nThe physical <strong>processor is shared among several virtual machines</strong>. The hypervisor schedules each VM's virtual CPUs (vCPUs) onto the physical cores and traps or emulates privileged instructions. It is supported in hardware by <strong>Intel VT-x / AMD-V</strong>. Techniques: full virtualization, para-virtualization and hardware-assisted virtualization. <em>Examples:</em> VMware ESXi, KVM, Xen, Hyper-V.</p>\n<p><strong>4. Storage virtualization</strong>\n<strong>Physical storage from many devices is pooled</strong> into a single logical storage resource and presented as virtual disks or volumes. Users do not know which physical disk holds their data. It supports thin provisioning, snapshots, replication and easy expansion. <em>Examples:</em> SAN/NAS virtualization, VMware vSAN, Amazon EBS and S3, Ceph.</p>"
+        },
+        {
+          "id": "q80",
+          "marks": 5,
+          "difficulty": "Hard",
+          "type": "Short answer",
+          "question": "<p>Explain advanced load balancing using Application Delivery Controllers (ADC) and Application Delivery Networks (ADN).</p>",
+          "answer": "<p>Basic load balancers spread traffic with simple algorithms (round robin, least connections). <strong>Advanced load balancing</strong> also understands the <strong>application</strong> (Layer 7) and optimises how it is delivered.</p>\n<p><strong>Application Delivery Controller (ADC)</strong>\nA network device or virtual appliance placed in front of the application servers. It combines load balancing with application-aware functions:</p>\n<ul>\n<li><strong>Layer 4–7 load balancing</strong>: routes requests by URL, header or cookie, with health checks and session persistence.</li>\n<li><strong>SSL/TLS offloading</strong>: decrypts traffic so the servers don't have to.</li>\n<li><strong>Caching and compression</strong>: serves repeated content quickly and reduces bandwidth.</li>\n<li><strong>TCP connection multiplexing</strong>: reuses connections to the back end.</li>\n<li><strong>Security</strong>: web application firewall (WAF), DDoS protection, rate limiting.</li>\n<li><strong>Global server load balancing (GSLB)</strong>: directs users to the best data centre.</li>\n</ul>\n<p><em>Examples:</em> F5 BIG-IP, Citrix NetScaler (now Citrix ADC), A10 Thunder, AWS Application Load Balancer.</p>\n<p><strong>Application Delivery Network (ADN)</strong>\nA <strong>network of ADCs and WAN-optimisation devices deployed across many locations</strong> (data centres and edge sites) that together <strong>speed up and secure application delivery to users anywhere</strong>. It adds:</p>\n<ul>\n<li>WAN optimisation (data de-duplication, protocol acceleration).</li>\n<li>Edge caching and content delivery (CDN-like behaviour).</li>\n<li>Intelligent global routing and failover between sites.</li>\n</ul>\n<p><em>Examples:</em> Akamai, Cloudflare and Google's global load-balancing network.</p>\n<pre class=\"code lang-text\"><code> Users worldwide → [ADN: edge nodes, caching, WAN optimisation, GSLB]\n                        → [ADC at data centre] → app servers\n</code></pre>"
+        },
+        {
+          "id": "q81",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>What is VMware vSphere? Explain its main components and features.</p>",
+          "answer": "<p><strong>VMware vSphere</strong> is VMware's <strong>server virtualization platform</strong>. It turns a data centre's physical servers into a shared pool of virtual resources, and it is the basis of many private clouds.</p>\n<p><strong>Main components</strong></p>\n<ul>\n<li><strong>VMware ESXi</strong>: the <strong>Type-1 (bare-metal) hypervisor</strong> installed on each physical host. It runs the virtual machines.</li>\n<li><strong>vCenter Server</strong>: central management of many ESXi hosts and their VMs, clusters, templates and permissions.</li>\n<li><strong>vSphere Client</strong>: a web interface for administrators.</li>\n<li><strong>VMFS (Virtual Machine File System)</strong>: a cluster file system that lets several hosts share storage.</li>\n<li><strong>Virtual networking</strong>: vSphere Standard and Distributed Switches.</li>\n</ul>\n<p><strong>Key features</strong></p>\n<ul>\n<li><strong>vMotion</strong>: <strong>live migration</strong> of a running VM between hosts with no downtime.</li>\n<li><strong>Storage vMotion</strong>: moves a VM's disks between datastores while it runs.</li>\n<li><strong>High Availability (HA)</strong>: automatically restarts VMs on another host if a host fails.</li>\n<li><strong>Distributed Resource Scheduler (DRS)</strong>: balances VMs across hosts by load.</li>\n<li><strong>Fault Tolerance (FT)</strong>: keeps a live shadow copy of a VM for zero-downtime failover.</li>\n<li><strong>Templates, cloning and snapshots</strong> for rapid provisioning and backup.</li>\n</ul>\n<p><strong>Use in the cloud:</strong> vSphere provides the IaaS layer of private clouds and of hosted offerings such as VMware Cloud on AWS.</p>"
+        },
+        {
+          "id": "q82",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>What is machine imaging? Explain the Open Virtualization Format (OVF) and its role.</p>",
+          "answer": "<p><strong>Machine imaging</strong> means capturing a <strong>complete, ready-to-run copy of a system</strong>: OS, configuration, installed applications and data, saved as an <strong>image</strong> file. New VMs or instances are then created <strong>from that image</strong> in minutes. This is how clouds provision servers quickly and consistently.</p>\n<ul>\n<li><em>Examples:</em> <strong>Amazon Machine Images (AMIs)</strong> for EC2, Azure VM images, VMware templates.</li>\n<li><em>Uses:</em> rapid scaling (launch many identical servers), backup and recovery, golden images with approved security settings, and moving systems between environments.</li>\n</ul>\n<p><strong>Open Virtualization Format (OVF)</strong>\nAn open standard from the <strong>DMTF</strong> for <strong>packaging and distributing virtual machines and virtual appliances</strong> in a <strong>hypervisor-neutral</strong> way.</p>\n<p>An <strong>OVF package</strong> contains:</p>\n<ul>\n<li>A <strong><code>.ovf</code> descriptor</strong>: an XML file describing the VM's hardware (CPU, memory, disks, network) and metadata (product, licence, deployment options).</li>\n<li><strong>Disk image files</strong> (e.g. <code>.vmdk</code>, <code>.vhd</code>).</li>\n<li>An optional <strong><code>.mf</code> manifest</strong> (checksums) and <strong><code>.cert</code></strong> certificate for integrity and authenticity.</li>\n<li>An <strong>OVA</strong> file is the whole package bundled into a single tar archive.</li>\n</ul>\n<p><strong>Role</strong></p>\n<ul>\n<li><strong>Portability</strong>: one package can be imported into VMware, VirtualBox, Xen or KVM-based platforms, and into clouds that support it.</li>\n<li><strong>Simpler distribution</strong> of virtual appliances by software vendors.</li>\n<li><strong>Security</strong>: checksums and signatures verify the package.</li>\n<li><strong>Less vendor lock-in</strong> and easier V2V migration.</li>\n</ul>"
+        },
+        {
+          "id": "q83",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>Briefly explain Amazon EC2, S3, EBS, SimpleDB and RDS. Differentiate S3 from EBS, and SimpleDB from RDS.</p>",
+          "answer": "<ul>\n<li><strong>Amazon EC2 (Elastic Compute Cloud):</strong> resizable virtual servers (instances) launched from AMIs, billed per second or hour. Supports auto-scaling.</li>\n<li><strong>Amazon S3 (Simple Storage Service):</strong> object storage. Files (objects) are kept in <strong>buckets</strong> and accessed over HTTP/REST. Virtually unlimited and highly durable.</li>\n<li><strong>Amazon EBS (Elastic Block Store):</strong> <strong>block-level</strong> storage volumes attached to an EC2 instance, like a virtual hard disk. Persistent, with snapshots.</li>\n<li><strong>Amazon SimpleDB:</strong> a simple, schema-less <strong>NoSQL</strong> data store of <em>domains → items → attributes</em>, queried with a simple SQL-like syntax. Highly available, with no administration. It is now largely superseded by <strong>DynamoDB</strong>.</li>\n<li><strong>Amazon RDS (Relational Database Service):</strong> <strong>managed relational databases</strong> (MySQL, PostgreSQL, Oracle, SQL Server, MariaDB, Aurora) with automatic backups, patching and Multi-AZ failover.</li>\n</ul>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>S3</th>\n<th>EBS</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Object storage (whole files)</td>\n<td>Block storage (raw disk volume)</td>\n</tr>\n<tr>\n<td>Reached over the web (HTTP API) from anywhere</td>\n<td>Attached to one EC2 instance (in the same AZ)</td>\n</tr>\n<tr>\n<td>Unlimited capacity, pay per GB stored</td>\n<td>Fixed volume size, pay for what you provision</td>\n</tr>\n<tr>\n<td>Backups, media, static sites, data lakes</td>\n<td>OS boot disks, databases, applications needing a file system</td>\n</tr>\n</tbody>\n</table></div>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>SimpleDB</th>\n<th>RDS</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>NoSQL, schema-less key-attribute store</td>\n<td>Relational, fixed schema, full SQL</td>\n</tr>\n<tr>\n<td>No joins or complex transactions</td>\n<td>Joins, ACID transactions</td>\n</tr>\n<tr>\n<td>Fully managed, scales automatically</td>\n<td>Managed but instance-based (you choose the size)</td>\n</tr>\n<tr>\n<td>Simple metadata or index storage</td>\n<td>Business applications, ERP, e-commerce</td>\n</tr>\n</tbody>\n</table></div>"
+        },
+        {
+          "id": "q84",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Assess the impact of Google APIs on application development.</p>",
+          "answer": "<p>Google APIs (Maps, Cloud Vision, Translate, Gmail, Drive, Firebase and others) let developers <strong>add powerful features without building them from scratch</strong>. This speeds development, lowers cost and makes applications smarter and more scalable, at the price of some dependence on Google.</p>"
+        },
+        {
+          "id": "q85",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Analyse the advantages of event-driven SOA in dynamic applications.</p>",
+          "answer": "<p>Services react <strong>asynchronously to events</strong> (publish/subscribe), so they are loosely coupled. This gives real-time responsiveness, easy scalability and the ability to add new consumers without changing producers, which suits dynamic applications such as IoT, trading and notifications.</p>"
+        },
+        {
+          "id": "q86",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Compare IaaS and PaaS in terms of developer control.</p>",
+          "answer": "<p><strong>IaaS</strong> gives <strong>more control</strong>: developers manage the OS, runtime, middleware and applications. <strong>PaaS</strong> gives <strong>less control</strong> (only code and data) but more convenience, since the platform manages the rest.</p>"
+        },
+        {
+          "id": "q87",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is Google App Engine used for?</p>",
+          "answer": "<p>To <strong>develop, host and automatically scale web applications and APIs</strong> on Google's managed PaaS, without managing servers.</p>"
+        },
+        {
+          "id": "q88",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>Name two services of Amazon Web Services.</p>",
+          "answer": "<p><strong>Amazon EC2</strong> (compute) and <strong>Amazon S3</strong> (storage).</p>"
+        },
+        {
+          "id": "q89",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>Give an example of a cloud-based email service.</p>",
+          "answer": "<p><strong>Gmail</strong> (or Outlook.com / Microsoft 365, Yahoo Mail).</p>"
+        },
+        {
+          "id": "q90",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Give an example of network load balancing usage.</p>",
+          "answer": "<p>Distributing web traffic for a busy e-commerce site (e.g. during a sale) across several web servers using <strong>AWS Elastic Load Balancer</strong>.</p>"
+        },
+        {
+          "id": "q91",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>What is virtualization?</p>",
+          "answer": "<p>A technology that creates <strong>virtual versions of physical resources</strong> (servers, storage, networks), so that several isolated virtual machines run on one physical machine through a hypervisor.</p>"
+        },
+        {
+          "id": "q92",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>What is the NIST model used for?</p>",
+          "answer": "<p>It gives a <strong>standard definition and framework of cloud computing</strong>: 5 essential characteristics, 3 service models and 4 deployment models. It is used for common understanding, comparison and planning.</p>"
+        },
+        {
+          "id": "q93",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is an Application Delivery Network (ADN)?</p>",
+          "answer": "<p>A <strong>network of Application Delivery Controllers and WAN-optimisation or caching nodes spread across many sites</strong>, which speeds up and secures application delivery to users everywhere.</p>"
+        },
+        {
+          "id": "q94",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Name the hypervisor and the management server of VMware vSphere.</p>",
+          "answer": "<p><strong>ESXi</strong> (hypervisor) and <strong>vCenter Server</strong> (management).</p>"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Cloud platforms in practice",
+      "color": "#7c4dff",
+      "questions": [
+        {
+          "id": "q95",
+          "marks": 15,
+          "difficulty": "Hard",
+          "type": "Long answer",
+          "question": "<p>Identify AWS services for compute, storage and database. Propose a use case.</p>",
+          "answer": "<p><strong>AWS services by category</strong></p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Category</th>\n<th>Service</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Compute</strong></td>\n<td><strong>Amazon EC2</strong></td>\n<td>Resizable virtual servers (IaaS)</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>AWS Lambda</strong></td>\n<td>Serverless, event-driven functions</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>EC2 Auto Scaling</strong></td>\n<td>Adds or removes instances automatically</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>Elastic Beanstalk</strong></td>\n<td>Easy deployment of web applications (PaaS-like)</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>ECS / EKS / Fargate</strong></td>\n<td>Running Docker containers and Kubernetes</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td><strong>Amazon S3</strong></td>\n<td>Object storage for files, images, backups and static websites (11-nines durability)</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>Amazon EBS</strong></td>\n<td>Block storage volumes for EC2</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>Amazon EFS</strong></td>\n<td>Shared, elastic file system</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>S3 Glacier</strong></td>\n<td>Low-cost archival storage</td>\n</tr>\n<tr>\n<td><strong>Database</strong></td>\n<td><strong>Amazon RDS</strong></td>\n<td>Managed relational DB (MySQL, PostgreSQL, Oracle, SQL Server)</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>Amazon Aurora</strong></td>\n<td>High-performance cloud-native relational DB</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>Amazon DynamoDB</strong></td>\n<td>Serverless NoSQL key-value / document DB</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>Amazon ElastiCache</strong></td>\n<td>In-memory cache (Redis / Memcached)</td>\n</tr>\n<tr>\n<td></td>\n<td><strong>Amazon Redshift</strong></td>\n<td>Data warehouse for analytics</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>Proposed use case: online examination and result portal for a university</strong></p>\n<p><em>Requirements:</em> thousands of students log in at the same time during exams, upload answer scripts (PDF/images), get results quickly, and records must be stored safely for years.</p>\n<p><strong>Architecture</strong></p>\n<pre class=\"code lang-text\"><code> Students ─► Route 53 ─► CloudFront (CDN) ─► Application Load Balancer\n                                                   │\n                                     EC2 Auto Scaling Group (web/app servers)\n                                       │              │              │\n                              Amazon RDS (Aurora)  DynamoDB     Amazon S3\n                              student, marks data  sessions,    answer scripts,\n                              (Multi-AZ)           exam timers  question PDFs\n                                                                   │ lifecycle rule\n                                                              S3 Glacier (archive)\n           AWS Lambda: S3 upload trigger → virus scan, thumbnail, notify (SNS)\n           IAM + Cognito (login) · CloudWatch (monitoring) · KMS (encryption)\n</code></pre>\n<p><strong>How each service is used</strong></p>\n<ul>\n<li><strong>EC2 + Auto Scaling + ELB</strong>: host the exam web application. Instances scale out automatically during exam hours and scale in afterwards to save cost.</li>\n<li><strong>AWS Lambda</strong>: triggered when a script is uploaded to S3; validates the file, records metadata and sends a confirmation through SNS. No server is needed for this.</li>\n<li><strong>Amazon S3</strong>: stores answer scripts, question papers and study material with versioning and encryption (SSE-KMS).</li>\n<li><strong>S3 Glacier</strong>: a lifecycle policy moves old scripts to archival storage after one year, for legal retention at low cost.</li>\n<li><strong>Amazon RDS / Aurora (Multi-AZ)</strong>: stores student profiles, courses, marks and results with ACID transactions and automatic failover.</li>\n<li><strong>DynamoDB</strong>: stores session state and exam timers with single-digit-millisecond latency at any scale.</li>\n<li><strong>Supporting services</strong>: Cognito/IAM for authentication and roles, CloudWatch for monitoring and alarms, CloudTrail for audit, and CloudFront for fast delivery.</li>\n</ul>\n<p><strong>Benefits:</strong> handles peak load automatically, pay-per-use (low cost outside exam periods), high availability across AZs, secure and durable storage of records, and no hardware to maintain.</p>"
+        },
+        {
+          "id": "q96",
+          "marks": 15,
+          "difficulty": "Moderate",
+          "type": "Long answer",
+          "question": "<p>Evaluate the use of the Microsoft Azure platform by explaining its:</p>\n<ul>\n<li>(a) Architecture and main elements</li>\n<li>(b) Content Delivery Network (CDN) and SQL Azure</li>\n</ul>",
+          "answer": "<p><strong>(a) Azure architecture and main elements</strong></p>\n<p>Microsoft Azure (originally <em>Windows Azure</em>, 2010) is Microsoft's public cloud platform, running in Microsoft-managed data centres across 60+ regions. It offers IaaS, PaaS and SaaS.</p>\n<p><strong>Classic Windows Azure architecture</strong></p>\n<pre class=\"code lang-text\"><code> ┌─────────────────────── Windows Azure Platform ──────────────────────┐\n │  Compute: Web Role │ Worker Role │ VM Role                          │\n │  Storage: Blobs │ Tables │ Queues │ Drives                          │\n │  Fabric Controller  (manages all servers, deploys &amp; heals roles)    │\n ├─────────────────────────────────────────────────────────────────────┤\n │  SQL Azure  │  AppFabric (Service Bus, Access Control, Cache)  │ CDN│\n └─────────────────────────────────────────────────────────────────────┘\n          Developers deploy via Visual Studio / Portal using a service model\n</code></pre>\n<ul>\n<li><strong>Compute (roles)</strong>\n<ul>\n<li><em>Web role</em>: runs IIS-hosted web front ends (ASP.NET, PHP, Node).</li>\n<li><em>Worker role</em>: background processing, like a Windows service.</li>\n<li><em>VM role</em>: a custom Windows Server image.</li>\n<li>Each role runs as one or more <strong>instances</strong> behind a load balancer, and the instance count scales easily.</li>\n</ul>\n</li>\n<li><strong>Storage service</strong>: <em>Blobs</em> (large files and media), <em>Tables</em> (scalable structured NoSQL entities), <em>Queues</em> (reliable messaging between web and worker roles) and <em>Drives</em> (NTFS volumes backed by blobs). All data is replicated three times.</li>\n<li><strong>Fabric Controller</strong>: the distributed &quot;kernel&quot; of Azure. It manages the pool of servers, deploys role instances according to the <strong>service model</strong> (service definition and configuration files), monitors health, restarts failed instances and performs upgrades.</li>\n<li><strong>AppFabric</strong>: <em>Service Bus</em> (connects cloud and on-premise applications through firewalls), <em>Access Control Service</em> (federated identity and claims-based authorization), and <em>Caching</em>.</li>\n<li><strong>Azure Marketplace / DataMarket</strong>, <strong>Virtual Network / Connect</strong>.</li>\n</ul>\n<p><em>Today</em> Azure has grown into a full platform: Virtual Machines, App Service, Azure Functions, AKS, Blob Storage, Cosmos DB, Entra ID, Azure AI and more, managed through <strong>Azure Resource Manager (ARM)</strong>.</p>\n<p><strong>(b) CDN and SQL Azure</strong></p>\n<p><strong>Azure Content Delivery Network (CDN)</strong></p>\n<ul>\n<li><strong>Caches static content</strong> (images, video, scripts, style sheets, downloads, blob data) at <strong>edge servers (POPs)</strong> around the world.</li>\n<li>A user's request goes to the nearest edge node; if the content is cached it is served immediately, otherwise it is fetched from the <strong>origin</strong> (Azure Blob, web app) and cached for later requests.</li>\n<li><strong>Benefits:</strong> lower latency and faster page loads, less load and bandwidth cost on the origin, high availability, and handling of traffic spikes. Supports HTTPS, custom domains, compression, rules engines and DDoS protection (now part of <strong>Azure Front Door</strong>).</li>\n</ul>\n<p><strong>SQL Azure (Azure SQL Database)</strong></p>\n<ul>\n<li>A <strong>fully managed relational Database-as-a-Service</strong> built on Microsoft SQL Server.</li>\n<li>Uses familiar T-SQL, ADO.NET, ODBC and SQL Server Management Studio, so existing applications move with few changes.</li>\n<li><strong>Managed features:</strong> automatic backups and point-in-time restore, patching, <strong>built-in high availability</strong> (three replicas, 99.99% SLA), geo-replication, threat detection, Transparent Data Encryption.</li>\n<li><strong>Scalability:</strong> scale compute and storage on demand; <strong>elastic pools</strong> share resources among many databases; <em>serverless</em> tier auto-pauses; <em>Hyperscale</em> supports up to 100 TB.</li>\n<li><strong>SQL Azure Data Sync</strong> and <strong>Reporting</strong> were part of the classic offering.</li>\n</ul>\n<p><strong>Evaluation</strong></p>\n<ul>\n<li><em>Strengths:</em> strong integration with the Microsoft ecosystem (.NET, Windows Server, Active Directory, Office 365), hybrid-cloud support (Azure Arc, Azure Stack), enterprise trust and compliance, and a wide global footprint.</li>\n<li><em>Limitations:</em> complex pricing, a steep learning curve with many overlapping services, and some lock-in to Microsoft technologies.</li>\n<li><em>Verdict:</em> Azure is an excellent choice for enterprises already using Microsoft technologies and for hybrid deployments. CDN and SQL Azure give performance and managed data services without infrastructure overhead.</li>\n</ul>"
+        },
+        {
+          "id": "q97",
+          "marks": 15,
+          "difficulty": "Easy",
+          "type": "Long answer",
+          "question": "<p>Define cloud computing. Explain the NIST model and list the different deployment models with suitable examples.</p>",
+          "answer": "<p><strong>Definition (NIST SP 800-145):</strong> <em>Cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (e.g. networks, servers, storage, applications and services) that can be rapidly provisioned and released with minimal management effort or service provider interaction.</em></p>\n<p><strong>The NIST model</strong> describes cloud computing with <strong>5 essential characteristics, 3 service models and 4 deployment models</strong>.</p>\n<pre class=\"code lang-text\"><code>                         NIST Cloud Model\n ┌────────────── Deployment: Public │ Private │ Community │ Hybrid ──────────────┐\n │                Service:  SaaS │ PaaS │ IaaS                                   │\n │ Characteristics: On-demand self-service · Broad network access ·             │\n │                  Resource pooling · Rapid elasticity · Measured service      │\n └──────────────────────────────────────────────────────────────────────────────┘\n</code></pre>\n<p><strong>A. Five essential characteristics</strong></p>\n<ol>\n<li><strong>On-demand self-service</strong>: provision resources yourself, automatically.</li>\n<li><strong>Broad network access</strong>: available over the network on any device.</li>\n<li><strong>Resource pooling</strong>: multi-tenant, location-independent sharing of resources.</li>\n<li><strong>Rapid elasticity</strong>: scale out and in quickly; capacity appears unlimited.</li>\n<li><strong>Measured service</strong>: metered usage and pay-per-use.</li>\n</ol>\n<p><strong>B. Three service models</strong></p>\n<ul>\n<li><strong>SaaS</strong>: ready applications (Gmail, Microsoft 365).</li>\n<li><strong>PaaS</strong>: development platform (Google App Engine, Heroku).</li>\n<li><strong>IaaS</strong>: virtual infrastructure (Amazon EC2, Azure VMs).</li>\n</ul>\n<p><strong>C. Four deployment models (with examples)</strong></p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Model</th>\n<th>Description</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Public cloud</strong></td>\n<td>Owned by a provider, open to the general public over the Internet; pay-per-use, highly scalable</td>\n<td>AWS, Microsoft Azure, Google Cloud</td>\n</tr>\n<tr>\n<td><strong>Private cloud</strong></td>\n<td>Used exclusively by one organisation; on-premise or hosted; more control and security</td>\n<td>A bank's OpenStack or VMware cloud; an internal college private cloud</td>\n</tr>\n<tr>\n<td><strong>Community cloud</strong></td>\n<td>Shared by organisations with common concerns (security, compliance, mission)</td>\n<td>Government cloud <em>MeghRaj</em> (GI Cloud, India); healthcare or research consortium clouds</td>\n</tr>\n<tr>\n<td><strong>Hybrid cloud</strong></td>\n<td>A combination of two or more clouds linked for data and application portability; supports cloud bursting</td>\n<td>Hospital keeps patient records on a private cloud and runs analytics on AWS</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>Conclusion:</strong> the NIST model is the standard reference used worldwide to define, compare and adopt cloud services.</p>"
+        },
+        {
+          "id": "q98",
+          "marks": 15,
+          "difficulty": "Moderate",
+          "type": "Long answer",
+          "question": "<p>Describe Google's application portfolio: indexed search, the dark web, aggregation and disintermediation, productivity applications, AdWords, Google Analytics and Google Translate. Also introduce the Google Toolkit and Google APIs.</p>",
+          "answer": "<p>Google runs one of the largest clouds in the world and offers a broad portfolio of web-based (SaaS) services, most supported by advertising.</p>\n<p><strong>1. Indexed search</strong>\nGoogle's core service. <strong>Web crawlers (Googlebot)</strong> continuously visit web pages and follow links. The content is stored in a huge distributed <strong>index</strong>, and the <strong>ranking algorithm</strong> (originally PageRank, now many signals) orders results by relevance and authority. Queries are answered in fractions of a second by thousands of servers working in parallel. This shows the cloud's scale and parallel processing at work.</p>\n<p><strong>2. The dark web (deep web)</strong>\nThe large part of web content that <strong>search engines do not index</strong>: pages behind logins and paywalls, dynamically generated database results, private intranets, and unlinked pages. Estimates suggest it is far larger than the indexed &quot;surface web&quot;. Google works to index more of it through partnerships, sitemaps and structured data. (The term <em>dark web</em> is also used for sites reachable only through anonymity networks such as Tor.)</p>\n<p><strong>3. Aggregation and disintermediation</strong></p>\n<ul>\n<li><strong>Aggregation:</strong> Google collects information from many sources into one place, for example Google News, Google Shopping, Flights and Maps listings.</li>\n<li><strong>Disintermediation:</strong> removing middlemen. Because Google connects users <strong>directly</strong> with information and sellers, it reduces the role of traditional intermediaries (travel agents, directories, classified ads). Google itself becomes the new intermediary, and search placement becomes very valuable.</li>\n</ul>\n<p><strong>4. Productivity applications (Google Workspace)</strong>\nCloud office applications that run in the browser and store data in the cloud: <strong>Gmail, Google Docs, Sheets, Slides, Drive, Calendar, Meet, Forms, Sites</strong>. They support real-time collaboration, automatic saving and access from any device.</p>\n<p><strong>5. AdWords (now Google Ads)</strong>\nGoogle's online <strong>advertising</strong> platform. Advertisers bid on <strong>keywords</strong>, and their ads appear beside search results and on partner sites (<strong>AdSense</strong>). Pricing is mostly <strong>pay-per-click (PPC)</strong>. Ad rank depends on the bid and on quality. It is Google's main source of revenue and funds its free services.</p>\n<p><strong>6. Google Analytics</strong>\nA free and paid service that <strong>tracks and reports website and app traffic</strong>: visitors, sources, page views, bounce rate, conversions and user behaviour. Website owners add a tracking script. It helps optimise sites and measure the return on advertising.</p>\n<p><strong>7. Google Translate</strong>\nA cloud-based <strong>machine translation</strong> service supporting 100+ languages. It now uses <strong>neural machine translation</strong>, trained on huge multilingual data. It translates text, documents, websites, speech and camera images, and is also available as the <strong>Cloud Translation API</strong>.</p>\n<p><strong>8. Google Toolkit and APIs</strong></p>\n<ul>\n<li><strong>Google Web Toolkit (GWT):</strong> an open-source toolkit that lets developers write web front ends in <strong>Java</strong>, which GWT <strong>compiles to optimised JavaScript</strong> that runs in all browsers. It was used for complex AJAX applications such as AdWords.</li>\n<li><strong>Google APIs:</strong> programmatic interfaces (mostly REST with JSON, using OAuth 2.0 for authorisation) that let developers use Google services in their own applications: the <strong>Maps, YouTube Data, Drive, Gmail, Calendar, Translate, Vision</strong> APIs and more. They are managed through the <strong>Google Cloud Console</strong>, with API keys and quotas.</li>\n<li><strong>Google App Engine:</strong> the PaaS for hosting applications on Google's infrastructure (covered in Unit 3).</li>\n</ul>"
+        },
+        {
+          "id": "q99",
+          "marks": 5,
+          "difficulty": "Hard",
+          "type": "Short answer",
+          "question": "<p>Design a cloud-based storage solution for a research institute that needs secure, large-scale data storage with global accessibility.</p>",
+          "answer": "<p><strong>Requirements:</strong> petabyte-scale data (datasets, images, simulations), secure access for researchers worldwide, collaboration, long-term retention and controlled cost.</p>\n<p><strong>Proposed design (on AWS; Azure or GCP equivalents are given in brackets)</strong></p>\n<pre class=\"code lang-text\"><code> Researchers (worldwide) ─► SSO / IDaaS (MFA) ─► CloudFront CDN / Transfer Acceleration\n                                                        │\n                    ┌─────────── Amazon S3 (primary data lake, versioned) ──────────┐\n                    │  Standard (hot) → Intelligent-Tiering → Glacier Deep Archive  │\n                    └────────────── Cross-Region Replication (DR) ──────────────────┘\n       EFS / FSx for shared HPC file access · Athena / EMR for analysis · DataSync / Snowball for ingest\n</code></pre>\n<ol>\n<li><strong>Storage tiers:</strong> <strong>Amazon S3</strong> (Azure Blob, Google Cloud Storage) as the scalable object-storage data lake. <strong>Lifecycle policies</strong> move ageing data automatically to Infrequent Access and then <strong>Glacier Deep Archive</strong>, cutting cost by up to 90%.</li>\n<li><strong>Security:</strong> encryption at rest (SSE-KMS, customer-managed keys) and in transit (TLS); <strong>IAM roles and bucket policies</strong> with least privilege; federated <strong>SSO with MFA</strong> for institute and partner researchers; VPC endpoints; <strong>CloudTrail and S3 access logs</strong> for auditing; Object Lock (WORM) for data integrity.</li>\n<li><strong>Global accessibility:</strong> <strong>CloudFront</strong> and <strong>S3 Transfer Acceleration</strong> for fast access worldwide; pre-signed URLs for secure sharing with collaborators.</li>\n<li><strong>Durability and DR:</strong> 11-nines durability, versioning, and <strong>cross-region replication</strong>.</li>\n<li><strong>Large-scale ingest:</strong> AWS DataSync over the network, or <strong>Snowball</strong> devices for very large datasets.</li>\n<li><strong>Compute near data:</strong> EFS/FSx for HPC clusters; Athena or EMR to analyse data in place.</li>\n<li><strong>Cost governance:</strong> budgets, tagging by project or grant, and Intelligent-Tiering.</li>\n</ol>\n<p><strong>Outcome:</strong> secure, virtually unlimited, globally reachable storage with pay-per-use cost and built-in disaster recovery.</p>"
+        },
+        {
+          "id": "q100",
+          "marks": 5,
+          "difficulty": "Moderate",
+          "type": "Short answer",
+          "question": "<p>Analyse how AWS components support enterprise cloud solutions. Discuss at least three services in detail.</p>",
+          "answer": "<p>AWS gives enterprises a broad set of <strong>building blocks</strong> to run mission-critical workloads with scalability, security and reliability. Three key services:</p>\n<p><strong>1. Amazon EC2 (Elastic Compute Cloud), with Auto Scaling</strong></p>\n<ul>\n<li>Virtual servers in hundreds of instance types (general, compute-, memory- and GPU-optimised).</li>\n<li><strong>Auto Scaling groups</strong> across several Availability Zones handle variable load and give high availability.</li>\n<li>Purchase options (On-Demand, Reserved, Savings Plans, Spot) optimise cost.</li>\n<li><em>Enterprise use:</em> hosting ERP and SAP, web portals, batch processing.</li>\n</ul>\n<p><strong>2. Amazon S3 (Simple Storage Service)</strong></p>\n<ul>\n<li>Unlimited object storage with <strong>99.999999999% durability</strong> and 99.99% availability.</li>\n<li>Storage classes and lifecycle rules for cost; versioning; encryption; Object Lock for compliance.</li>\n<li>Event notifications trigger Lambda processing.</li>\n<li><em>Enterprise use:</em> data lakes, backups, media storage, static websites, archives.</li>\n</ul>\n<p><strong>3. Amazon RDS (Relational Database Service)</strong></p>\n<ul>\n<li>Managed MySQL, PostgreSQL, Oracle, SQL Server, MariaDB and Aurora.</li>\n<li>Automatic backups, patching, <strong>Multi-AZ failover</strong> and read replicas for scaling reads.</li>\n<li><em>Enterprise use:</em> transactional systems such as banking, e-commerce and HR.</li>\n</ul>\n<p><strong>Supporting enterprise components:</strong> <strong>IAM</strong> (fine-grained access control), <strong>VPC</strong> (isolated networking and hybrid VPN or Direct Connect), <strong>CloudWatch and CloudTrail</strong> (monitoring and audit), <strong>CloudFormation</strong> (repeatable infrastructure as code), and <strong>Elastic Load Balancing</strong>.</p>\n<p><strong>Analysis:</strong> together these services give enterprises agility (provisioning in minutes), global reach, a pay-as-you-go cost model, built-in resilience and compliance certifications. Challenges are cost-governance complexity and lock-in to AWS-specific services.</p>"
+        },
+        {
+          "id": "q101",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>Briefly describe the key services offered by Google Web Services.</p>",
+          "answer": "<p>Google offers a wide range of web and cloud services for users and developers:</p>\n<ol>\n<li><strong>Google Search and Custom Search</strong>: web search, plus embeddable custom search for websites.</li>\n<li><strong>Google App Engine</strong>: PaaS to develop and host scalable web applications.</li>\n<li><strong>Google Workspace (formerly G Suite / Google Apps)</strong>: SaaS productivity: <strong>Gmail, Docs, Sheets, Slides, Drive, Calendar, Meet</strong>.</li>\n<li><strong>Google APIs</strong>: Maps, YouTube Data, Translate, Charts, Analytics and others, for adding features to applications.</li>\n<li><strong>Google Maps Platform</strong>: maps, geocoding, routes and places services.</li>\n<li><strong>Google Analytics and Google Ads (AdWords)</strong>: web traffic analysis and online advertising.</li>\n<li><strong>Google Web Toolkit (GWT) and Firebase</strong>: tools for building web and mobile applications (hosting, authentication, real-time database).</li>\n<li><strong>Google Cloud Platform services</strong>: Compute Engine (IaaS), Cloud Storage, BigQuery, Cloud SQL, GKE and Vertex AI.</li>\n</ol>\n<p>These services are mostly free or pay-per-use, run on Google's global infrastructure and are accessible through browsers and APIs.</p>"
+        },
+        {
+          "id": "q102",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>What were Windows Live services? Name the main services and their present-day equivalents.</p>",
+          "answer": "<p><strong>Windows Live</strong> was Microsoft's family of <strong>free, consumer-oriented online (cloud) services and companion desktop applications</strong>, introduced in 2005. It showed Microsoft's &quot;software plus services&quot; approach: desktop software working together with services hosted in Microsoft's cloud. All were tied together by a single sign-in, <strong>Windows Live ID</strong>.</p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Windows Live service</th>\n<th>Purpose</th>\n<th>Present-day equivalent</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Windows Live ID</strong></td>\n<td>Single sign-on account for all services</td>\n<td>Microsoft account</td>\n</tr>\n<tr>\n<td><strong>Windows Live Hotmail</strong></td>\n<td>Web-based email</td>\n<td>Outlook.com</td>\n</tr>\n<tr>\n<td><strong>Windows Live SkyDrive</strong></td>\n<td>Online file storage and sharing</td>\n<td>OneDrive</td>\n</tr>\n<tr>\n<td><strong>Windows Live Messenger</strong></td>\n<td>Instant messaging</td>\n<td>Replaced by Skype, now Microsoft Teams</td>\n</tr>\n<tr>\n<td><strong>Windows Live Calendar / Contacts</strong></td>\n<td>Online calendar and address book</td>\n<td>Outlook.com Calendar and People</td>\n</tr>\n<tr>\n<td><strong>Office Web Apps</strong> (on SkyDrive)</td>\n<td>Browser-based Word, Excel, PowerPoint</td>\n<td>Microsoft 365 for the web</td>\n</tr>\n<tr>\n<td><strong>Windows Live Essentials</strong> (Mail, Photo Gallery, Movie Maker, Writer)</td>\n<td>Desktop applications that sync with the cloud</td>\n<td>Discontinued; replaced by Windows apps</td>\n</tr>\n<tr>\n<td><strong>Windows Live Mesh</strong></td>\n<td>Syncing files between PCs</td>\n<td>OneDrive sync</td>\n</tr>\n</tbody>\n</table></div>\n<p>The brand was retired around 2012. Its services became Microsoft account, Outlook.com and OneDrive, which are now part of Microsoft 365.</p>"
+        },
+        {
+          "id": "q103",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>Define cloud-based storage. Differentiate between manned (managed) and unmanned (unmanaged) cloud storage, with examples.</p>",
+          "answer": "<p><strong>Cloud-based storage</strong> is a model in which data is stored on <strong>remote servers run by a provider</strong>, accessed over the Internet, and paid for by capacity used. The provider handles hardware, redundancy, backup and availability. Storage can be object, block or file based.</p>\n<p>The syllabus terms <em>manned/unmanned storage</em> correspond to Sosinsky's <strong>managed and unmanaged cloud storage</strong>:</p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Unmanned (unmanaged) storage</th>\n<th>Manned (managed) storage</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Pre-configured</strong> storage that comes with a service; the user cannot format it, install a file system or change its structure</td>\n<td><strong>Raw storage space provided on demand</strong>; the user partitions, formats and manages it like their own disk</td>\n</tr>\n<tr>\n<td>The provider controls how data is stored and accessed</td>\n<td>The user controls the file system, layout and data management</td>\n</tr>\n<tr>\n<td>Easy to use, no administration</td>\n<td>Flexible, but needs administration</td>\n</tr>\n<tr>\n<td>Usually reached through an application or web interface</td>\n<td>Usually reached through block, file or object storage APIs</td>\n</tr>\n<tr>\n<td><em>Examples:</em> storage inside Gmail, Google Photos and online backup services; consumer file-sync tools (Dropbox, Google Drive, OneDrive)</td>\n<td><em>Examples:</em> Amazon EBS volumes, Amazon S3, Azure Blob/Disk, Google Cloud Storage</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>Advantages of cloud storage:</strong> scalability, pay-per-use, access from anywhere, built-in redundancy and disaster recovery.\n<strong>Concerns:</strong> security and privacy, dependence on the network, and data location.</p>"
+        },
+        {
+          "id": "q104",
+          "marks": 5,
+          "difficulty": "Easy",
+          "type": "Short answer",
+          "question": "<p>Explain cloud-based webmail services such as Gmail, Mail2Web, Windows Live Hotmail and Yahoo Mail. What are syndication services?</p>",
+          "answer": "<p><strong>Webmail</strong> is email that is <strong>stored and processed on the provider's servers</strong> and accessed through a web browser or app. Nothing needs to be installed, and mail is available from any device. It is one of the oldest and most widely used SaaS applications.</p>\n<div class=\"scroll\"><table class=\"stack\">\n<thead>\n<tr>\n<th>Service</th>\n<th>Key points</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Gmail</strong> (Google, 2004)</td>\n<td>Large free storage shared with Google Drive, powerful search, labels instead of folders, strong spam filtering, conversation view; part of Google Workspace for organisations</td>\n</tr>\n<tr>\n<td><strong>Mail2Web</strong></td>\n<td>A free service for <strong>accessing an existing email account</strong> (POP3/IMAP/Exchange) through a browser or mobile phone, without configuring a mail client</td>\n</tr>\n<tr>\n<td><strong>Windows Live Hotmail</strong> (Microsoft)</td>\n<td>One of the first free webmail services (1996), later Windows Live Hotmail; now <strong>Outlook.com</strong>, integrated with OneDrive and Office for the web</td>\n</tr>\n<tr>\n<td><strong>Yahoo Mail</strong></td>\n<td>A long-running free webmail service with large storage, attachments, a calendar and integration with Yahoo services</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>Common features:</strong> web and mobile access, spam and virus filtering, search, contacts and calendar, POP/IMAP access for desktop clients, and large storage.</p>\n<p><strong>Syndication services</strong>\n<strong>Web syndication</strong> means <strong>publishing content as a feed</strong> that other sites and users can subscribe to, so new content is delivered to them automatically instead of their checking each site.</p>\n<ul>\n<li>Formats: <strong>RSS</strong> (Really Simple Syndication) and <strong>Atom</strong>, which are XML feeds listing titles, links, summaries and dates.</li>\n<li><strong>Feed readers / aggregators</strong> (e.g. Feedly, Inoreader, formerly Google Reader) collect many feeds in one place.</li>\n<li><em>Uses:</em> news, blogs, podcasts, notifications, and content shared between sites.</li>\n</ul>"
+        },
+        {
+          "id": "q105",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Propose a suitable deployment model for a government agency.</p>",
+          "answer": "<p>A <strong>private or community (government) cloud</strong>, e.g. India's <em>MeghRaj</em> GI Cloud, for sensitive data and sovereignty. A <strong>hybrid</strong> model can be used for non-sensitive, public-facing services.</p>"
+        },
+        {
+          "id": "q106",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Assess the security boundary concept in cloud computing.</p>",
+          "answer": "<p>It marks <strong>where the provider's security responsibility ends and the customer's begins</strong>, and it shifts up the stack from IaaS to PaaS to SaaS. It is essential for avoiding gaps in the shared-responsibility model.</p>"
+        },
+        {
+          "id": "q107",
+          "marks": 1,
+          "difficulty": "Hard",
+          "type": "Very short answer",
+          "question": "<p>Examine the role of OVF in application portability.</p>",
+          "answer": "<p><strong>OVF (Open Virtualization Format)</strong> is a DMTF open standard for packaging VMs and virtual appliances with their metadata. VMs can then be <strong>moved and deployed across different hypervisors and clouds</strong>, which avoids lock-in.</p>"
+        },
+        {
+          "id": "q108",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is SOA in the cloud?</p>",
+          "answer": "<p><strong>Service Oriented Architecture</strong> in the cloud means building applications from <strong>loosely coupled, reusable services</strong> that communicate through standard interfaces (REST/SOAP). Cloud services (XaaS) are themselves delivered this way.</p>"
+        },
+        {
+          "id": "q109",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is identity management in cloud security?</p>",
+          "answer": "<p>The processes and tools (IAM) that <strong>authenticate users and control their access</strong> to cloud resources: SSO, MFA, roles and federation (SAML, OAuth, OIDC).</p>"
+        },
+        {
+          "id": "q110",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>Mention one feature of the Windows Azure architecture.</p>",
+          "answer": "<p>The <strong>Fabric Controller</strong>, which automatically manages servers, deploys role instances (web and worker roles) and recovers from failures.</p>"
+        },
+        {
+          "id": "q111",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Name one service of Microsoft Azure.</p>",
+          "answer": "<p><strong>Azure Virtual Machines</strong> (or Azure SQL Database, Blob Storage, Azure Functions).</p>"
+        },
+        {
+          "id": "q112",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Name any one hypervisor technology.</p>",
+          "answer": "<p><strong>VMware ESXi</strong> (or Microsoft Hyper-V, Xen, KVM, VirtualBox).</p>"
+        },
+        {
+          "id": "q113",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>What is P2V in mobility patterns?</p>",
+          "answer": "<p><strong>Physical to Virtual</strong>: converting a physical server (OS, applications and data) into a virtual machine.</p>"
+        },
+        {
+          "id": "q114",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>What is the Cloud Cube Model used to describe?</p>",
+          "answer": "<p>The <strong>Jericho Forum's</strong> model that describes cloud formations along four dimensions: <strong>internal/external, proprietary/open, perimeterised/de-perimeterised and insourced/outsourced</strong>. It helps choose a secure cloud configuration.</p>"
+        },
+        {
+          "id": "q115",
+          "marks": 1,
+          "difficulty": "Moderate",
+          "type": "Very short answer",
+          "question": "<p>What is disintermediation?</p>",
+          "answer": "<p><strong>Removing middlemen</strong> between consumers and providers. For example, Google search connects users directly to information and sellers, reducing the role of agents and directories.</p>"
+        },
+        {
+          "id": "q116",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>What is the dark web (deep web) in the context of search engines?</p>",
+          "answer": "<p>Web content that <strong>is not indexed by search engines</strong>, such as pages behind logins, database-generated pages and private or unlinked pages.</p>"
+        },
+        {
+          "id": "q117",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>What is RSS?</p>",
+          "answer": "<p><strong>Really Simple Syndication</strong>: an XML feed format that lets users subscribe to and automatically receive updates from websites.</p>"
+        },
+        {
+          "id": "q118",
+          "marks": 1,
+          "difficulty": "Easy",
+          "type": "Very short answer",
+          "question": "<p>Give one example of unmanaged (unmanned) cloud storage.</p>",
+          "answer": "<p><strong>Storage built into Gmail or an online backup service.</strong> The user cannot format it or manage its file system.</p>"
+        }
+      ]
+    }
+  ]
+}
