@@ -85,7 +85,7 @@ function legendHtml(counts) {
 }
 
 function marksClass(marks) {
-  return [1, 5, 15].includes(Number(marks)) ? `m${marks}` : 'm-other';
+  return [1, 2, 5, 10, 15].includes(Number(marks)) ? `m${marks}` : 'm-other';
 }
 
 /* -------------------------------------------------------------- content */

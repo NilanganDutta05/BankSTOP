@@ -705,8 +705,9 @@ button, input, select { font: inherit; color: inherit; }
   padding: 3px 10px;
   white-space: nowrap;
 }
-.m1 { background: light-dark(#dff6f2, #0f3833); color: light-dark(#00796b, #7fe0d2); }
+.m1, .m2 { background: light-dark(#dff6f2, #0f3833); color: light-dark(#00796b, #7fe0d2); }
 .m5 { background: light-dark(#e2eeff, #13294a); color: light-dark(#1559c7, #9cc4ff); }
+.m10 { background: light-dark(#ece7ff, #2a2148); color: light-dark(#5b3fc4, #c9b8ff); }
 .m15 { background: light-dark(#fde7f3, #45162e); color: light-dark(#b3135f, #ff9ccc); }
 .m-other { background: var(--bg-soft); color: var(--mute); }
 .pill.d-e { background: light-dark(#e0f7e9, #113322); color: light-dark(#157f47, #8ee3b4); }
@@ -745,6 +746,12 @@ button, input, select { font: inherit; color: inherit; }
 }
 .qt p { margin: 5px 0; }
 .qt ul, .qt ol { margin: 5px 0; padding-left: 22px; }
+.qt .alias {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mute);
+}
 
 details { margin-top: 11px; }
 summary {
@@ -798,6 +805,38 @@ details[open] .hide { display: inline; }
   font-weight: 700;
 }
 .ans em { color: inherit; }
+.ans .ans-h {
+  margin: 18px 0 4px;
+  font: 700 1.04em/1.4 var(--font-head);
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.ans > .ans-h:first-child { margin-top: 10px; }
+.ans .ans-h + p, .ans .ans-h + ul, .ans .ans-h + ol, .ans .ans-h + .scroll { margin-top: 4px; }
+
+.ans figure.fig {
+  margin: 14px 0 16px;
+  padding: 10px 10px 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ans figure.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.ans figure.fig figcaption {
+  margin-top: 7px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.45;
+  font-style: italic;
+  color: #4d586c;
+}
 .ans blockquote {
   margin: 10px 0;
   padding: 9px 14px;
@@ -949,6 +988,9 @@ pre.code .gh, pre.code .gu { color: #75715e; }
   .card { padding: 14px 14px 14px; border-radius: 15px; }
   .uhead { padding: 13px 15px; }
   .ans { padding: 3px 13px 10px; font-size: 15px; }
+  .ans figure.fig { padding: 8px 8px 6px; }
+  /* Keep diagram labels legible: let wide block diagrams scroll sideways. */
+  .ans figure.fig img { width: 600px; max-width: none; }
   .qt { font-size: 16px; }
   .subject-hero .wrap { padding-block: 28px 26px; }
   .hero-progress { max-width: none; }
