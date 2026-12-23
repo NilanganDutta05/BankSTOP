@@ -11,6 +11,7 @@ content/                  One JSON file per subject (the only thing you edit)
   cloud-computing.json    118 questions · 5 units · 584 marks
   multimedia-systems.json 97 questions · 5 units · 527 marks (OEC-CS701B)
   cyber-security.json     296 questions · 5 chapters · 1975 marks (PEC-CS702E)
+  project-management-entrepreneurship.json  110 questions · 12 units · 576 marks (HSMC 701)
 assets/
   style.css               Shared styles (light + dark, mobile-first)
   app.js                  Theme, progress, search/filters, answer helpers
@@ -94,19 +95,23 @@ It extracts the hero metadata, footer notes, units and all questions into `conte
 
 ### Importing the question-bank PDFs
 
-`scripts/import-pdf-bank.py` is an offline authoring helper (the site itself has no dependencies). It converts `Multimedia_Answer_Bank.pdf` and `CYBER_SECURITY_Question_Bank.pdf` into their JSON files and crops the four Multimedia block diagrams into `assets/diagrams/`.
+`scripts/import-pdf-bank.py` is an offline authoring helper (the site itself has no dependencies). It converts `Multimedia_Answer_Bank.pdf` and `CYBER_SECURITY_Question_Bank.pdf` into their JSON files, converts the HSMC 701 Project Management and Entrepreneurship PDF into its JSON file, and crops the four Multimedia block diagrams into `assets/diagrams/`.
 
 ```powershell
 pip install pymupdf pymupdf4llm
 python scripts/import-pdf-bank.py `
   --multimedia "C:\path\to\Multimedia_Answer_Bank.pdf" `
   --cyber "C:\path\to\CYBER_SECURITY_Question_Bank.pdf" `
+  --project-management "C:\path\to\Project Management and Entrepreneurship (HSMC 701).pdf" `
   --cache-dir "$env:TEMP\bankstop-pdf-cache"
 node build.mjs
 ```
 
+Use `--only multimedia`, `--only cyber` or `--only project-management` to import a single bank.
+
 - **Multimedia Systems (OEC-CS701B)** — 97 questions across 5 units. Marks follow the answer type: VSAQ 1, SAQ 5, LAQ 15; difficulty  Easy / Moderate / Hard.
 - **Cyber Security (PEC-CS702E)** — 296 questions across 5 chapters; the PDF restarts numbering at Q1 in every chapter, so ids are `ch<chapter>-q<n>`. Marks follow the answer type: short 2, medium 5, long 10; difficulty Easy / Moderate / Hard.
+- **Project Management and Entrepreneurship (HSMC 701)** — 110 questions across 12 taught modules, numbered Q1.. within each module. Marks follow the answer type: short answer 2, medium answer 5, long answer 15. Module 13 (MS-Project case studies) has no questions in the source PDF and is omitted.
 - `sem720.pdf` is the Semester VII syllabus collection only; it supplied course codes and titles, not questions.
 - The script is idempotent: re-running it on the same PDFs rewrites the same JSON and PNG files. Edit the JSON by hand afterwards if you want to tweak wording, marks or colours.
 

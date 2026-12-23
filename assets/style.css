@@ -846,6 +846,47 @@ details[open] .hide { display: inline; }
 }
 .ans blockquote p { margin: 0; }
 
+/* Worked formulas (rendered from LaTeX by scripts/import-pdf-bank.py) */
+.math {
+  font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", Cambria, Georgia, serif;
+  font-size: 1.04em;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.math sub, .math sup { font-size: 0.72em; line-height: 0; }
+.math sub { vertical-align: -0.28em; }
+.math sup { vertical-align: 0.55em; }
+.math .frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 0.2em;
+  font-size: 0.94em;
+  line-height: 1.2;
+  text-align: center;
+}
+.math .frac > .num {
+  display: block;
+  padding: 0 0.3em 0.12em;
+  border-bottom: 1.3px solid currentColor;
+}
+.math .frac > .den { display: block; padding: 0.12em 0.3em 0; }
+.math-block {
+  display: block;
+  overflow-x: auto;
+  margin: 12px 0;
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: light-dark(rgba(15, 30, 60, 0.035), rgba(255, 255, 255, 0.05));
+  font-size: 1.08em;
+  line-height: 1.75;
+  text-align: center;
+}
+table .math { white-space: nowrap; }
+
 :not(pre) > code {
   background: light-dark(#e9edf6, #242c3b);
   color: light-dark(#1d3a6b, #cfe0ff);
