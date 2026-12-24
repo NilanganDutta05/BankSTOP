@@ -2,7 +2,7 @@
 
 Exam-prep question banks as a static website: unit-wise questions, full model answers, marks and difficulty labels, search and filters, and "Studied" progress saved in the browser.
 
-Live site (after enabling GitHub Pages, see below): `https://nilangandutta05.github.io/BankSTOP/`
+Live site: `https://nilangandutta05.github.io/BankSTOP/`
 
 ## What's inside
 
@@ -126,13 +126,14 @@ Use `--only multimedia`, `--only cyber` or `--only project-management` to import
 
 ## Deploying on GitHub Pages
 
-The generated site is plain static files, so GitHub Pages can serve it directly:
+The generated site is plain static files, served by GitHub Pages at `https://nilangandutta05.github.io/BankSTOP/`.
 
-1. Push this repository to `https://github.com/NilanganDutta05/BankSTOP`.
-2. On GitHub open **Settings → Pages**.
-3. Under **Build and deployment** choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-4. The site appears at `https://nilangandutta05.github.io/BankSTOP/` after a minute or two.
+Deployment uses the workflow in `.github/workflows/static.yml`:
 
-`.nojekyll` is included so Pages serves files as-is without running Jekyll. Keep the repo public (or have GitHub Pages available on your plan) for the site to be publicly readable.
+1. On GitHub open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. In **Actions**, make sure **Deploy static content to Pages** is enabled.
+3. Push to `main` (or run the workflow manually). It uploads the repository root as a Pages artifact and deploys it; the site updates after a minute or two.
+
+`.nojekyll` is included so Pages serves files as-is without running Jekyll. Keep the repo public (or have GitHub Pages available on your plan) for the site to be publicly readable. Do not switch Pages back to **Deploy from a branch**, or pushes will stop updating the live site.
 
 After changing content: run `node build.mjs`, then commit both the JSON and the regenerated `index.html` / `subjects/` files and push.
