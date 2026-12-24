@@ -277,11 +277,36 @@
     applyFilters();
   }
 
+  /* ------------------------------------------------------- back to units */
+
+  // The header is sticky and its height changes as the filters wrap, so a
+  // fixed scroll offset cannot keep the units panel clear of it. Handle the
+  // in-page jumps ourselves; plain anchors still work without JavaScript.
+  function initBackLinks() {
+    const header = document.querySelector('.sticky');
+    document.querySelectorAll('a.u-back[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const id = link.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        event.preventDefault();
+        let offset = 18;
+        if (header && getComputedStyle(header).position !== 'static') {
+          offset = header.getBoundingClientRect().bottom + 14;
+        }
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+      });
+    });
+  }
+
   /* ------------------------------------------------------------------ go */
 
   initTheme();
   labelTables();
   addCopyButtons();
+  initBackLinks();
 
   if (document.body.dataset.page === 'subject') initSubject();
   else initHome();

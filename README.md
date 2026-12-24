@@ -95,7 +95,7 @@ It extracts the hero metadata, footer notes, units and all questions into `conte
 
 ### Importing the question-bank PDFs
 
-`scripts/import-pdf-bank.py` is an offline authoring helper (the site itself has no dependencies). It converts `Multimedia_Answer_Bank.pdf` and `CYBER_SECURITY_Question_Bank.pdf` into their JSON files, converts the HSMC 701 Project Management and Entrepreneurship PDF into its JSON file, and crops the four Multimedia block diagrams into `assets/diagrams/`.
+`scripts/import-pdf-bank.py` is an offline authoring helper (the site itself has no dependencies). It reads `Multimedia_Answer_Bank.pdf` directly (text spans, ruled tables and vector diagrams) and converts it, together with `CYBER_SECURITY_Question_Bank.pdf`, into their JSON files, converts the HSMC 701 Project Management and Entrepreneurship PDF into its JSON file, and crops the Multimedia vector diagrams into `assets/diagrams/`.
 
 ```powershell
 pip install pymupdf pymupdf4llm

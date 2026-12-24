@@ -288,6 +288,7 @@ function renderUnitCard(unit) {
 function renderUnitSection(unit) {
   return `<section class="unit" id="unit-${unit.id}" data-unit="${unit.id}" style="--u:${unit.color}">
       <div class="uhead">
+        <a href="#units-title" class="u-back" aria-label="Back to units at a glance">↟ Units</a>
         <span class="ubadge">Unit ${unit.id}</span>
         <h2>${esc(unit.title)}</h2>
         <span class="ucount">${plural(unit.questions.length, 'question')} · ${unit.marks} marks</span>

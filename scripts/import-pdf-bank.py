@@ -13,7 +13,7 @@ Usage (from the repository root):
         --project-management "C:\\path\\to\\PM_HSMC701_Question_Bank.pdf"
 
 It writes content/multimedia-systems.json, content/cyber-security.json,
-content/project-management-entrepreneurship.json and the four vector diagrams
+content/project-management-entrepreneurship.json and the vector diagrams
 cropped from the Multimedia PDF into assets/diagrams/. Use --only to import a
 single bank (multimedia, cyber or project-management).
 Run `node build.mjs` afterwards to regenerate the HTML pages.
@@ -43,35 +43,6 @@ TABLE_SEP_RE = re.compile(r"^:?-{2,}:?$")
 META_LINE_RE = re.compile(r"^\*\*(?:Topic|Syllabus):\*\*")
 ANSWER_LABEL_RE = re.compile(r"\*\*<u>Answer:</u>\*\*\s*$")
 ALLOWED_TAG_RE = re.compile(r"</?(?:u|mark|br)\s*/?>")
-
-# The four pictures in the Multimedia PDF, in document order. The crop boxes are
-# PDF points (origin top-left) enclosing the boxes/arrows but not their captions.
-MULTIMEDIA_FIGURES = [
-    {
-        "page": 7,
-        "crop": (56, 113, 551, 220),
-        "file": "multimedia-u1-block-diagram.png",
-        "alt": "Block diagram of a multimedia system: input, processing, storage, output, software and network blocks",
-    },
-    {
-        "page": 10,
-        "crop": (56, 608, 551, 714),
-        "file": "multimedia-u1-components.png",
-        "alt": "Block diagram of the components of a multimedia system",
-    },
-    {
-        "page": 14,
-        "crop": (56, 400, 551, 506),
-        "file": "multimedia-u2-jpeg-encoder.png",
-        "alt": "Block diagram of a JPEG encoder from source image to compressed JPEG data",
-    },
-    {
-        "page": 16,
-        "crop": (56, 228, 551, 334),
-        "file": "multimedia-u2-adc.png",
-        "alt": "Block diagram of analogue-to-digital conversion from sound wave to binary data",
-    },
-]
 
 MULTIMEDIA_UNITS = [
     (1, "Introduction", "#1689f5"),
@@ -487,143 +458,770 @@ def block_title(markdown: str) -> str:
 # Multimedia Answer Bank
 # --------------------------------------------------------------------------- #
 
-
-def parse_multimedia(markdown: str) -> list[dict]:
-    lines = markdown.splitlines()
-    units: list[dict] = []
-    current_unit: dict | None = None
-    current_type: str | None = None
-    used_ids: set[str] = set()
-
-    unit_re = re.compile(r"^##\s+\*\*Unit\s+(\d+)\s*-\s*(.+?)\*\*\s*$")
-    type_re = re.compile(r"^###\s+\*\*(Very Short Answer Questions \(VSAQ\)|Short Answer Questions \(SAQ\)|Long Answer Questions \(LAQ\))\*\*\s*$")
-    q_re = re.compile(r"^(?:#{1,6}\s+)?\*\*Q(\d+)\.\s*(.*?)\*\*\s*$")
-    answer_re = re.compile(r"^(?:#{1,6}\s+)?\*\*Answer:\*\*\s*$")
-    syllabus_re = re.compile(r"^\*\*Syllabus:\*\*\s*(.+?)\s*$")
-
-    unit_titles = {uid: title for uid, title, _ in MULTIMEDIA_UNITS}
-    # One body for the whole bank so each picture block takes the next crop.
-    body = MarkdownBody(MULTIMEDIA_FIGURES)
-
-    i = 0
-    while i < len(lines):
-        line = lines[i].strip()
-
-        m = unit_re.match(line)
-        if m:
-            uid = int(m.group(1))
-            title = unit_titles.get(uid, m.group(2).strip())
-            current_unit = {"id": uid, "title": title, "questions": []}
-            units.append(current_unit)
-            current_type = None
-            i += 1
-            continue
-
-        m = type_re.match(line)
-        if m:
-            block = m.group(1)
-            if "VSAQ" in block:
-                current_type = "VSAQ"
-            elif "SAQ" in block:
-                current_type = "SAQ"
-            else:
-                current_type = "LAQ"
-            i += 1
-            continue
-
-        m = q_re.match(line)
-        if m and current_unit is not None and current_type is not None:
-            number = int(m.group(1))
-            question_md = m.group(2).strip()
-            start = i + 1
-            end = start
-            while end < len(lines):
-                nxt = lines[end].strip()
-                if q_re.match(nxt) or unit_re.match(nxt) or type_re.match(nxt):
-                    break
-                end += 1
-
-            answer_idx = None
-            topic = ""
-            for j in range(start, end):
-                candidate = lines[j].strip()
-                if answer_re.match(candidate):
-                    answer_idx = j
-                    break
-                sm = syllabus_re.match(candidate)
-                if sm and "|" in sm.group(1):
-                    topic_match = re.search(r"Topic:\*\*\s*(.+?)\s*$", candidate)
-                    if topic_match:
-                        topic = topic_match.group(1).strip()
-
-            if answer_idx is None:
-                raise ValueError(f"Multimedia Q{number}: answer label not found")
-            answer_md = "\n".join(lines[answer_idx + 1 : end])
-
-            meta = MULTIMEDIA_TYPES[current_type]
-            qid = f"q{number}"
-            if qid in used_ids:
-                raise ValueError(f"Multimedia duplicate id {qid}")
-            used_ids.add(qid)
-
-            answer_html = body.render(answer_md)
-            if not answer_html:
-                raise ValueError(f"Multimedia Q{number}: empty answer")
-
-            current_unit["questions"].append(
-                {
-                    "id": qid,
-                    "label": f"Q{number}",
-                    "marks": meta["marks"],
-                    "difficulty": meta["difficulty"],
-                    "type": meta["type"],
-                    "topic": topic,
-                    "question": f"<p>{inline_md(question_md)}</p>",
-                    "answer": answer_html,
-                }
-            )
-            i = end
-            continue
-
-        i += 1
-
-    if len(units) != len(MULTIMEDIA_UNITS):
-        raise ValueError(f"Multimedia: expected {len(MULTIMEDIA_UNITS)} units, found {len(units)}")
-    if body.figure_index != len(MULTIMEDIA_FIGURES):
-        raise ValueError(
-            f"Multimedia: {len(MULTIMEDIA_FIGURES)} figure crops defined, "
-            f"but {body.figure_index} picture blocks were found in the PDF"
-        )
-    for unit, (uid, title, color) in zip(units, MULTIMEDIA_UNITS):
-        if unit["id"] != uid:
-            raise ValueError(f"Multimedia: units out of order (expected {uid}, found {unit['id']})")
-        unit["title"] = title
-        unit["color"] = color
-    return units
+# The Multimedia PDF is a ReportLab layout whose diagrams and tables are drawn
+# with vector shapes rather than embedded images. It is therefore parsed from
+# positioned spans and drawings. These colours identify the PDF's parts.
+MM_NAVY = (0.121569, 0.219608, 0.392157)
+MM_BOX_FILL = (0.85098, 0.886275, 0.952941)
+MM_TABLE_LINE = (0.556863, 0.662745, 0.858824)
+MM_HEADING = 0x1F3864
+MM_SUBHEADING = 0xC00000
+MM_META = 0x385723
+MM_MUTED = 0x666666
+MM_PAGE_START = 5
+MM_EXPECTED_QUESTIONS = 97
 
 
-def extract_multimedia_figures(pdf_path: Path) -> None:
+def _mm_load_pymupdf():
     try:
         import pymupdf
     except ImportError:  # pragma: no cover - only on developer machines
         try:
             import fitz as pymupdf  # type: ignore
         except ImportError as exc:
-            raise SystemExit("PyMuPDF is required to crop the diagrams: pip install pymupdf") from exc
+            raise SystemExit("PyMuPDF is required to read the Multimedia PDF: pip install pymupdf") from exc
+    return pymupdf
 
-    DIAGRAMS_DIR.mkdir(parents=True, exist_ok=True)
+
+def _mm_color_close(value, ref, tol: float = 0.03) -> bool:
+    if not isinstance(value, (tuple, list)) or len(value) < 3:
+        return False
+    return all(abs(float(value[i]) - ref[i]) <= tol for i in range(3))
+
+
+def _mm_gray_line(line: dict) -> bool:
+    return all(s["color"] == MM_MUTED for s in line["spans"])
+
+
+def _mm_meta_line(line: dict) -> bool:
+    return all(s["color"] == MM_META for s in line["spans"])
+
+
+def _mm_bold(line: dict) -> bool:
+    return all("Bold" in s["font"] for s in line["spans"])
+
+
+def _mm_spans_lines(spans: list[dict]) -> list[dict]:
+    """Group spans on the same baseline into visual lines, top to bottom."""
+    ordered = sorted(spans, key=lambda s: (s["baseline"], s["x0"]))
+    groups: list[dict] = []
+    for span in ordered:
+        if groups and abs(span["baseline"] - groups[-1]["baseline"]) <= 1.5:
+            groups[-1]["spans"].append(span)
+        else:
+            groups.append({"baseline": span["baseline"], "spans": [span]})
+    for group in groups:
+        group["spans"].sort(key=lambda s: s["x0"])
+    return groups
+
+
+def _mm_page_lines(page) -> list[dict]:
+    spans: list[dict] = []
+    for block in page.get_text("dict")["blocks"]:
+        if block["type"] != 0:
+            continue
+        for line in block["lines"]:
+            for span in line["spans"]:
+                if not span["text"].strip():
+                    continue
+                x0, y0, x1, y1 = span["bbox"]
+                spans.append(
+                    {
+                        "text": span["text"],
+                        "x0": x0,
+                        "y0": y0,
+                        "x1": x1,
+                        "y1": y1,
+                        "font": span["font"],
+                        "size": span["size"],
+                        "color": span["color"],
+                        "baseline": span["origin"][1],
+                        "page": page.number + 1,
+                    }
+                )
+    lines: list[dict] = []
+    for group in _mm_spans_lines(spans):
+        ln = {
+            "baseline": group["baseline"],
+            "page": page.number + 1,
+            "spans": [s for s in group["spans"] if s["text"].strip()],
+        }
+        if not ln["spans"]:
+            continue
+        ln["x0"] = min(s["x0"] for s in ln["spans"])
+        ln["x1"] = max(s["x1"] for s in ln["spans"])
+        ln["y0"] = min(s["y0"] for s in ln["spans"])
+        ln["y1"] = max(s["y1"] for s in ln["spans"])
+        ln["text"] = "".join(s["text"] for s in ln["spans"])
+        lines.append(ln)
+    lines.sort(key=lambda ln: (ln["baseline"], ln["x0"]))
+    return lines
+
+
+def _mm_inline(spans: list[dict]) -> str:
+    """Convert positioned spans on one or more lines to inline HTML."""
+    parts: list[str] = []
+    style: str | None = None
+    buf: list[str] = []
+
+    def flush() -> None:
+        nonlocal buf
+        if not buf:
+            return
+        text = re.sub(r"[ \t]+", " ", "".join(buf))
+        buf = []
+        if not text:
+            return
+        out = html.escape(text, quote=False)
+        if style == "bi":
+            out = f"<strong><em>{out}</em></strong>"
+        elif style == "b":
+            out = f"<strong>{out}</strong>"
+        elif style == "i":
+            out = f"<em>{out}</em>"
+        parts.append(out)
+
+    for span in spans:
+        bold = "Bold" in span["font"]
+        italic = "Oblique" in span["font"]
+        want = ("b" if bold else "") + ("i" if italic else "")
+        if want != style:
+            flush()
+            style = want
+        buf.append(span["text"])
+    flush()
+    return "".join(parts).strip()
+
+
+def _mm_cell_html(spans: list[dict]) -> str:
+    rows = _mm_spans_lines(spans)
+    texts = [_mm_inline(row["spans"]) for row in rows]
+    return " ".join(t for t in texts if t).strip()
+
+
+def _mm_table_html(rows: list[list[str]]) -> str:
+    if not rows:
+        return ""
+    header = "".join(f"<th>{cell or '&nbsp;'}</th>" for cell in rows[0])
+    body = []
+    for row in rows[1:]:
+        cells = "".join(f"<td>{cell}</td>" for cell in row)
+        body.append(f"<tr>{cells}</tr>")
+    return (
+        '<div class="scroll"><table>'
+        f"<thead><tr>{header}</tr></thead>"
+        f"<tbody>{''.join(body)}</tbody>"
+        "</table></div>"
+    )
+
+
+def _mm_unique(values: list[float], tol: float = 1.0) -> list[float]:
+    out: list[float] = []
+    for value in sorted(values):
+        if not out or abs(value - out[-1]) > tol:
+            out.append(value)
+    return out
+
+
+def _mm_tables(page, spans: list[dict]) -> list[dict]:
+    """Read the ruled tables drawn by ReportLab from their border lines."""
+    borders = []
+    for drawing in page.get_drawings():
+        if not _mm_color_close(drawing.get("color"), MM_TABLE_LINE):
+            continue
+        if abs((drawing.get("width") or 0) - 0.5) > 0.05:
+            continue
+        rect = drawing["rect"]
+        borders.append((rect.x0, rect.y0, rect.x1, rect.y1))
+    if not borders:
+        return []
+
+    # Border segments of one grid touch at corners, so connected components
+    # separate multiple tables on the same page.
+    parent = list(range(len(borders)))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def touches(a, b) -> bool:
+        return not (
+            a[2] + 1.0 < b[0]
+            or b[2] + 1.0 < a[0]
+            or a[3] + 1.0 < b[1]
+            or b[3] + 1.0 < a[1]
+        )
+
+    for i in range(len(borders)):
+        for j in range(i + 1, len(borders)):
+            if touches(borders[i], borders[j]):
+                ri, rj = find(i), find(j)
+                if ri != rj:
+                    parent[ri] = rj
+
+    components: dict[int, list[tuple[float, float, float, float]]] = {}
+    for i, rect in enumerate(borders):
+        components.setdefault(find(i), []).append(rect)
+
+    tables: list[dict] = []
+    for rects in components.values():
+        xs: list[float] = []
+        ys: list[float] = []
+        for x0, y0, x1, y1 in rects:
+            if y1 - y0 <= 0.6:  # horizontal rule
+                ys.append((y0 + y1) / 2)
+                xs.extend([x0, x1])
+            if x1 - x0 <= 0.6:  # vertical rule
+                xs.append((x0 + x1) / 2)
+                ys.extend([y0, y1])
+        # Keep the grid extremes only: internal column/row rules come from the
+        # vertical/horizontal lines themselves, not from the rule endpoints.
+        col_xs = _mm_unique(
+            [(x0 + x1) / 2 for x0, y0, x1, y1 in rects if x1 - x0 <= 0.6], 1.0
+        )
+        row_ys = _mm_unique(
+            [(y0 + y1) / 2 for x0, y0, x1, y1 in rects if y1 - y0 <= 0.6], 1.0
+        )
+        # Add outer horizontal extent (left/right ends of horizontal rules)
+        # only when vertical rules are missing from the outside border.
+        if rects:
+            all_x = _mm_unique(xs, 1.0)
+            all_y = _mm_unique(ys, 1.0)
+            if all_x and (not col_xs or all_x[0] < col_xs[0] - 0.5):
+                col_xs.insert(0, all_x[0])
+            if all_x and all_x[-1] > col_xs[-1] + 0.5:
+                col_xs.append(all_x[-1])
+            if all_y and (not row_ys or all_y[0] < row_ys[0] - 0.5):
+                row_ys.insert(0, all_y[0])
+            if all_y and all_y[-1] > row_ys[-1] + 0.5:
+                row_ys.append(all_y[-1])
+        if len(col_xs) < 2 or len(row_ys) < 2:
+            continue
+        rows: list[list[str]] = []
+        for r in range(len(row_ys) - 1):
+            row: list[str] = []
+            for c in range(len(col_xs) - 1):
+                cx0, cx1 = col_xs[c], col_xs[c + 1]
+                cy0, cy1 = row_ys[r], row_ys[r + 1]
+                cell_spans = [
+                    s
+                    for s in spans
+                    if cx0 - 0.5 <= (s["x0"] + s["x1"]) / 2 <= cx1 + 0.5
+                    and cy0 - 0.5 <= (s["y0"] + s["y1"]) / 2 <= cy1 + 0.5
+                ]
+                row.append(_mm_cell_html(cell_spans))
+            rows.append(row)
+        if not rows:
+            continue
+        bbox = (col_xs[0], row_ys[0], col_xs[-1], row_ys[-1])
+        if any(cell for row in rows for cell in row):
+            tables.append({"bbox": bbox, "rows": rows})
+    tables.sort(key=lambda t: (t["bbox"][1], t["bbox"][0]))
+    return tables
+
+
+def _mm_diagrams(page, lines: list[dict]) -> list[dict]:
+    drawings = page.get_drawings()
+    box_drawings = [
+        d
+        for d in drawings
+        if _mm_color_close(d.get("fill"), MM_BOX_FILL)
+        and _mm_color_close(d.get("color"), MM_NAVY)
+    ]
+    if not box_drawings:
+        return []
+    diagram_drawings = [
+        d
+        for d in drawings
+        if _mm_color_close(d.get("fill"), MM_NAVY)
+        or _mm_color_close(d.get("color"), MM_NAVY)
+        or (
+            _mm_color_close(d.get("fill"), MM_BOX_FILL)
+            and _mm_color_close(d.get("color"), MM_NAVY)
+        )
+    ]
+    rects = sorted((d["rect"] for d in diagram_drawings), key=lambda r: (r.y0, r.x0))
+    clusters: list[dict] = []
+    for rect in rects:
+        if clusters and rect.y0 <= clusters[-1]["y1"] + 30:
+            clusters[-1]["y1"] = max(clusters[-1]["y1"], rect.y1)
+        else:
+            clusters.append({"y0": rect.y0, "y1": rect.y1})
+
+    all_spans = [s for line in lines for s in line["spans"]]
+    diagrams: list[dict] = []
+    for cluster in clusters:
+        y0, y1 = cluster["y0"], cluster["y1"]
+        sub = [
+            d["rect"]
+            for d in diagram_drawings
+            if d["rect"].y0 >= y0 - 0.5 and d["rect"].y1 <= y1 + 0.5
+        ]
+        if not sub:
+            continue
+        x0 = min(r.x0 for r in sub)
+        x1 = max(r.x1 for r in sub)
+
+        def inside(span: dict, pad: float = 0.0) -> bool:
+            cx = (span["x0"] + span["x1"]) / 2
+            cy = (span["y0"] + span["y1"]) / 2
+            return x0 - pad <= cx <= x1 + pad and y0 - pad <= cy <= y1 + pad
+
+        # The crop grows just enough to include labels touching a box edge.
+        crop = [x0, y0, x1, y1]
+        for span in all_spans:
+            if span["color"] in (MM_MUTED, MM_META):
+                continue
+            cx = (span["x0"] + span["x1"]) / 2
+            cy = (span["y0"] + span["y1"]) / 2
+            if x0 - 2 <= cx <= x1 + 2 and y0 - 2 <= cy <= y1 + 2:
+                crop[0] = min(crop[0], span["x0"])
+                crop[1] = min(crop[1], span["y0"])
+                crop[2] = max(crop[2], span["x1"])
+                crop[3] = max(crop[3], span["y1"])
+        crop = [crop[0] - 5, crop[1] - 4, crop[2] + 5, crop[3] + 4]
+
+        caption_lines = [
+            ln
+            for ln in lines
+            if all(
+                s["color"] == MM_MUTED and "Oblique" in s["font"]
+                for s in ln["spans"]
+            )
+            and y1 - 1 <= ln["y0"] <= y1 + 55
+        ]
+        caption = re.sub(
+            r"\s+",
+            " ",
+            " ".join(ln["text"].strip() for ln in sorted(caption_lines, key=lambda ln: ln["y0"])),
+        ).strip()
+
+        boxes = [
+            d
+            for d in box_drawings
+            if d["rect"].y0 >= y0 - 0.5 and d["rect"].y1 <= y1 + 0.5
+        ]
+        boxes.sort(key=lambda d: ((d["rect"].y0 + d["rect"].y1) / 2, d["rect"].x0))
+        rows: list[tuple[float, list]] = []
+        for box in boxes:
+            cy = (box["rect"].y0 + box["rect"].y1) / 2
+            if rows and abs(cy - rows[-1][0]) <= 5:
+                rows[-1][1].append(box)
+            else:
+                rows.append((cy, [box]))
+        labels: list[str] = []
+        for _, row_boxes in rows:
+            for box in sorted(row_boxes, key=lambda d: d["rect"].x0):
+                rect = box["rect"]
+                cell_spans = [
+                    s
+                    for s in all_spans
+                    if rect.x0 - 0.5 <= (s["x0"] + s["x1"]) / 2 <= rect.x1 + 0.5
+                    and rect.y0 - 0.5 <= (s["y0"] + s["y1"]) / 2 <= rect.y1 + 0.5
+                ]
+                label = " ".join(
+                    "".join(s["text"] for s in g["spans"])
+                    for g in _mm_spans_lines(cell_spans)
+                )
+                label = re.sub(r"\s+", " ", label).strip()
+                if label:
+                    labels.append(label)
+        alt = caption or ("Diagram: " + "; ".join(labels) if labels else "Multimedia diagram")
+        diagrams.append(
+            {
+                "page": page.number + 1,
+                "rect": crop,
+                "caption": caption,
+                "alt": alt,
+            }
+        )
+    return diagrams
+
+
+def _mm_is_question_line(line: dict) -> bool:
+    return any(
+        "Bold" in s["font"] and abs(s["size"] - 11.0) < 0.2 and s["color"] == MM_HEADING
+        for s in line["spans"]
+    )
+
+
+def _mm_is_section_line(line: dict) -> bool:
+    return (
+        abs(line["spans"][0]["size"] - 12.0) < 0.2
+        and line["spans"][0]["color"] == MM_HEADING
+        and any(tag in line["text"] for tag in ("(VSAQ)", "(SAQ)", "(LAQ)"))
+    )
+
+
+def _mm_is_unit_line(line: dict) -> bool:
+    return any(
+        s["color"] == 0xFFFFFF and s["size"] >= 14.0 for s in line["spans"]
+    )
+
+
+def _mm_is_heading_line(line: dict) -> bool:
+    colors = {s["color"] for s in line["spans"]}
+    if not colors <= {MM_HEADING, MM_SUBHEADING}:
+        return False
+    return all(s["size"] >= 9.9 and ("Bold" in s["font"]) for s in line["spans"])
+
+
+def _mm_is_answer_label(line: dict) -> bool:
+    return (
+        line["text"].strip() == "Answer:"
+        and "Bold" in line["spans"][0]["font"]
+        and abs(line["spans"][0]["size"] - 10.0) < 0.2
+        and line["spans"][0]["color"] == 0
+    )
+
+
+def _mm_figure_html(spec: dict) -> str:
+    cap = f"<figcaption>{html.escape(spec['caption'])}</figcaption>" if spec["caption"] else ""
+    return (
+        '<figure class="fig">'
+        f'<img src="../../assets/diagrams/{spec["file"]}" alt="{html.escape(spec["alt"])}" '
+        f'width="{spec["width"]}" height="{spec["height"]}" loading="lazy">'
+        f"{cap}</figure>"
+    )
+
+
+def _mm_topics(meta_entries: list[str]) -> list[str]:
+    topics: list[str] = []
+    for entry in meta_entries:
+        match = re.search(r"Topic:\s*(.+)$", entry, re.S)
+        if not match:
+            continue
+        topic = re.sub(r"\s+", " ", match.group(1)).strip()
+        if topic and topic not in topics:
+            topics.append(topic)
+    return topics
+
+
+def parse_multimedia(pdf_path: Path) -> list[dict]:
+    pymupdf = _mm_load_pymupdf()
     doc = pymupdf.open(pdf_path)
+    DIAGRAMS_DIR.mkdir(parents=True, exist_ok=True)
+    for stale in DIAGRAMS_DIR.glob("multimedia-*.png"):
+        stale.unlink()
+
+    unit_titles = {uid: title for uid, title, _ in MULTIMEDIA_UNITS}
+    units: list[dict] = []
+    used_ids: set[str] = set()
+    current_unit: dict | None = None
+    current_type: str | None = None
+    current_q: dict | None = None
+
+    para_parts: list[str] = []
+    para_x: float | None = None
+    para_y1: float | None = None
+    para_page: int | None = None
+    list_items: list[str] = []
+
+    def flush_para() -> None:
+        nonlocal para_parts, para_x, para_y1, para_page
+        if para_parts and current_q is not None:
+            current_q["nodes"].append(("p", " ".join(para_parts).strip()))
+        para_parts = []
+        para_x = None
+        para_y1 = None
+        para_page = None
+
+    def flush_list() -> None:
+        nonlocal list_items
+        if list_items and current_q is not None:
+            current_q["nodes"].append(("ul", list_items))
+        list_items = []
+
+    def flush_all() -> None:
+        flush_para()
+        flush_list()
+
+    def finish_q() -> None:
+        nonlocal current_q
+        if current_q is None:
+            return
+        flush_all()
+        q = current_q
+        if q["phase"] != "answer":
+            raise ValueError(f"Multimedia Q{q['number']}: answer body was not found")
+        q["question_plain"] = re.sub(r"\s+", " ", " ".join(q["question_lines"])).strip()
+        parts: list[str] = []
+        for kind, payload in q["nodes"]:
+            if kind == "p":
+                parts.append(f"<p>{payload}</p>")
+            elif kind == "h":
+                parts.append(f'<p class="ans-h">{payload}</p>')
+            elif kind == "ul":
+                items = "".join(f"<li>{item}</li>" for item in payload)
+                parts.append(f"<ul>{items}</ul>")
+            elif kind == "table":
+                parts.append(_mm_table_html(payload))
+            elif kind == "figure":
+                parts.append(_mm_figure_html(payload))
+        answer = "".join(parts)
+        if not answer:
+            raise ValueError(f"Multimedia Q{q['number']}: empty answer")
+        meta = MULTIMEDIA_TYPES[q["type"]]
+        current_unit["questions"].append(
+            {
+                "id": q["id"],
+                "label": f"Q{q['number']}",
+                "marks": meta["marks"],
+                "difficulty": meta["difficulty"],
+                "type": meta["type"],
+                "topic": "; ".join(_mm_topics(q["meta"])),
+                "question": f"<p>{html.escape(q['question_plain'], quote=False)}</p>",
+                "answer": answer,
+            }
+        )
+        current_q = None
+
+    def start_q(number: int, text: str) -> None:
+        nonlocal current_q
+        if current_unit is None or current_type is None:
+            raise ValueError(f"Multimedia Q{number}: question outside a unit/section")
+        qid = f"q{number}"
+        if qid in used_ids:
+            raise ValueError(f"Multimedia duplicate id {qid}")
+        used_ids.add(qid)
+        current_q = {
+            "id": qid,
+            "number": number,
+            "unit": current_unit["id"],
+            "type": current_type,
+            "phase": "question",
+            "question_lines": [text.strip()],
+            "question_plain": "",
+            "meta": [],
+            "nodes": [],
+            "figure_count": 0,
+        }
+
+    def add_heading(line: dict) -> None:
+        if current_q is None:
+            return
+        flush_all()
+        text = re.sub(r"\s+", " ", line["text"]).strip()
+        escaped = html.escape(text, quote=False)
+        if any(s["color"] == MM_SUBHEADING for s in line["spans"]):
+            escaped = f"<em>{escaped}</em>"
+        current_q["nodes"].append(("h", escaped))
+
+    def add_bullet(line: dict) -> None:
+        if current_q is None:
+            return
+        nonlocal list_items
+        flush_para()
+        spans = [dict(s) for s in line["spans"]]
+        while spans and not spans[0]["text"].strip():
+            spans.pop(0)
+        if spans:
+            stripped = spans[0]["text"].lstrip()
+            if stripped.startswith("•"):
+                rest = stripped[1:].lstrip(" ")
+                spans[0]["text"] = rest
+                if not rest:
+                    spans.pop(0)
+        item = _mm_inline(spans)
+        if item:
+            list_items.append(item)
+
+    def add_bullet_continuation(line: dict) -> None:
+        nonlocal list_items
+        if not list_items or current_q is None:
+            return
+        cont = _mm_inline(line["spans"])
+        if cont:
+            list_items[-1] = f"{list_items[-1]} {cont}".strip()
+
+    def add_para_line(line: dict) -> None:
+        nonlocal para_parts, para_x, para_y1, para_page
+        if current_q is None:
+            return
+        flush_list()
+        line_html = _mm_inline(line["spans"])
+        if not line_html:
+            return
+        if not para_parts:
+            para_parts = [line_html]
+            para_x = line["x0"]
+            para_y1 = line["y1"]
+            para_page = line["page"]
+            return
+        wrapped = (
+            line["page"] == para_page
+            and abs(line["x0"] - para_x) <= 1.5
+            and line["y0"] - para_y1 <= 3.5
+        )
+        if wrapped:
+            para_parts.append(line_html)
+            para_y1 = line["y1"]
+            para_page = line["page"]
+        else:
+            flush_para()
+            para_parts = [line_html]
+            para_x = line["x0"]
+            para_y1 = line["y1"]
+            para_page = line["page"]
+
+    def add_table(table: dict) -> None:
+        if current_q is None:
+            return
+        flush_all()
+        nodes = current_q["nodes"]
+        if nodes and nodes[-1][0] == "table" and nodes[-1][1][0] == table["rows"][0]:
+            nodes[-1][1].extend(table["rows"][1:])
+        else:
+            nodes.append(("table", [list(row) for row in table["rows"]]))
+
+    def add_figure(diagram: dict) -> None:
+        nonlocal current_q
+        if current_q is None:
+            return
+        flush_all()
+        current_q["figure_count"] += 1
+        count = current_q["figure_count"]
+        suffix = f"-{count}" if count > 1 else ""
+        filename = f"multimedia-u{current_q['unit']}-q{current_q['number']}{suffix}.png"
+        page = doc[diagram["page"] - 1]
+        rect = pymupdf.Rect(*diagram["rect"])
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(2.4, 2.4), clip=rect, alpha=False)
+        pix.save(str(DIAGRAMS_DIR / filename))
+        print(f"Wrote assets/diagrams/{filename} ({pix.width}x{pix.height})")
+        current_q["nodes"].append(
+            (
+                "figure",
+                {
+                    "file": filename,
+                    "caption": diagram["caption"],
+                    "alt": diagram["alt"],
+                    "width": pix.width,
+                    "height": pix.height,
+                },
+            )
+        )
+
     try:
-        for spec in MULTIMEDIA_FIGURES:
-            page = doc[spec["page"] - 1]
-            clip = pymupdf.Rect(*spec["crop"])
-            pix = page.get_pixmap(matrix=pymupdf.Matrix(2.6, 2.6), clip=clip, alpha=False)
-            spec["width"], spec["height"] = pix.width, pix.height
-            target = DIAGRAMS_DIR / spec["file"]
-            target.write_bytes(pix.tobytes("png"))
-            print(f"Wrote assets/diagrams/{spec['file']} ({pix.width}x{pix.height})")
+        for page_index in range(MM_PAGE_START - 1, doc.page_count):
+            page = doc[page_index]
+            lines = _mm_page_lines(page)
+            tables = _mm_tables(page, [s for ln in lines for s in ln["spans"]])
+            diagrams = _mm_diagrams(page, lines)
+
+            def in_table(span: dict) -> bool:
+                cx = (span["x0"] + span["x1"]) / 2
+                cy = (span["y0"] + span["y1"]) / 2
+                return any(
+                    t["bbox"][0] - 0.5 <= cx <= t["bbox"][2] + 0.5
+                    and t["bbox"][1] - 0.5 <= cy <= t["bbox"][3] + 0.5
+                    for t in tables
+                )
+
+            def in_diagram(span: dict) -> bool:
+                cx = (span["x0"] + span["x1"]) / 2
+                cy = (span["y0"] + span["y1"]) / 2
+                return any(
+                    d["rect"][0] - 0.5 <= cx <= d["rect"][2] + 0.5
+                    and d["rect"][1] - 0.5 <= cy <= d["rect"][3] + 0.5
+                    for d in diagrams
+                )
+
+            blocks: list[tuple] = []
+            for table in tables:
+                blocks.append(("table", table, table["bbox"][1], table["bbox"][0]))
+            for diagram in diagrams:
+                blocks.append(("figure", diagram, diagram["rect"][1], diagram["rect"][0]))
+            for line in lines:
+                if _mm_gray_line(line):
+                    continue
+                if all(in_table(s) or in_diagram(s) for s in line["spans"]):
+                    continue
+                blocks.append(("line", line, line["y0"], line["x0"]))
+            blocks.sort(key=lambda item: (item[2], item[3]))
+
+            for kind, payload, _, _ in blocks:
+                if kind == "table":
+                    add_table(payload)
+                    continue
+                if kind == "figure":
+                    add_figure(payload)
+                    continue
+                line = payload
+                if _mm_is_unit_line(line):
+                    match = re.match(r"^Unit\s+(\d+)\s*-\s*(.+)$", line["text"].strip())
+                    if match:
+                        finish_q()
+                        uid = int(match.group(1))
+                        expected = [u for u, _, _ in MULTIMEDIA_UNITS]
+                        if uid not in expected or any(u["id"] == uid for u in units):
+                            raise ValueError(f"Multimedia: unexpected unit heading {uid}")
+                        current_unit = {"id": uid, "title": unit_titles[uid], "questions": []}
+                        units.append(current_unit)
+                        current_type = None
+                    continue
+                if _mm_is_section_line(line):
+                    finish_q()
+                    text = line["text"]
+                    if "(VSAQ)" in text:
+                        current_type = "VSAQ"
+                    elif "(SAQ)" in text:
+                        current_type = "SAQ"
+                    else:
+                        current_type = "LAQ"
+                    continue
+                q_match = re.match(r"^Q(\d+)\.\s*(.*)$", line["text"].strip())
+                if q_match and _mm_is_question_line(line):
+                    finish_q()
+                    start_q(int(q_match.group(1)), line["text"])
+                    continue
+                if current_q is None:
+                    continue
+                if _mm_meta_line(line):
+                    entry = line["text"].strip()
+                    if entry.startswith(("Syllabus:", "Topic:")) or not current_q["meta"]:
+                        current_q["meta"].append(entry)
+                    else:
+                        current_q["meta"][-1] += " " + entry
+                    if current_q["phase"] == "question":
+                        current_q["phase"] = "meta"
+                    continue
+                if _mm_is_answer_label(line):
+                    current_q["phase"] = "answer"
+                    continue
+                if current_q["phase"] == "question":
+                    if _mm_is_question_line(line):
+                        current_q["question_lines"].append(line["text"].strip())
+                    continue
+                if current_q["phase"] != "answer":
+                    continue
+                if _mm_is_heading_line(line):
+                    add_heading(line)
+                    continue
+                if line["text"].lstrip().startswith("•"):
+                    add_bullet(line)
+                    continue
+                if list_items and line["x0"] >= 80.0:
+                    add_bullet_continuation(line)
+                    continue
+                add_para_line(line)
+
+        finish_q()
     finally:
         doc.close()
+
+    if len(units) != len(MULTIMEDIA_UNITS):
+        raise ValueError(f"Multimedia: expected {len(MULTIMEDIA_UNITS)} units, found {len(units)}")
+    for unit, (uid, title, color) in zip(units, MULTIMEDIA_UNITS):
+        if unit["id"] != uid:
+            raise ValueError(f"Multimedia: units out of order (expected {uid}, found {unit['id']})")
+        unit["title"] = title
+        unit["color"] = color
+    total = sum(len(unit["questions"]) for unit in units)
+    if total != MM_EXPECTED_QUESTIONS:
+        raise ValueError(f"Multimedia: expected {MM_EXPECTED_QUESTIONS} questions, found {total}")
+    return units
 
 
 # --------------------------------------------------------------------------- #
@@ -1824,9 +2422,7 @@ def main() -> None:
     if args.only in (None, "multimedia"):
         if not args.multimedia:
             parser.error("--multimedia PDF is required")
-        md = pdf_to_markdown(args.multimedia, args.cache_dir, "multimedia.md")
-        extract_multimedia_figures(args.multimedia)
-        units = parse_multimedia(md)
+        units = parse_multimedia(args.multimedia)
         diagnose("Unit", units)
         subject = {
             "slug": "multimedia-systems",
@@ -1839,6 +2435,7 @@ def main() -> None:
             "notes": [
                 "Converted from the Multimedia Answer Bank PDF (OEC-CS701B): 97 questions tagged by syllabus unit and topic.",
                 "Marks follow the answer type: VSAQ 1 mark, SAQ 5 marks, LAQ 15 marks.",
+                "Every answer keeps the PDF's comparison tables and neatly drawn block diagrams.",
             ],
             "units": units,
         }
