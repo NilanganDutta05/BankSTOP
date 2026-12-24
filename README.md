@@ -126,14 +126,13 @@ Use `--only multimedia`, `--only cyber` or `--only project-management` to import
 
 ## Deploying on GitHub Pages
 
-The generated site is plain static files, served by GitHub Pages at `https://nilangandutta05.github.io/BankSTOP/`.
+The generated site is plain static files served directly by GitHub Pages from the `main` branch:
 
-Deployment uses the workflow in `.github/workflows/static.yml`:
+1. On GitHub open **Settings → Pages**.
+2. Under **Build & deployment** choose **Deploy from a branch**.
+3. Select branch **main** and folder **/ (root)**, then **Save**.
+4. The site at `https://nilangandutta05.github.io/BankSTOP/` rebuilds after a minute or two, and again on every push to `main`.
 
-1. On GitHub open **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. In **Actions**, make sure **Deploy static content to Pages** is enabled.
-3. Push to `main` (or run the workflow manually). It uploads the repository root as a Pages artifact and deploys it; the site updates after a minute or two.
-
-`.nojekyll` is included so Pages serves files as-is without running Jekyll. Keep the repo public (or have GitHub Pages available on your plan) for the site to be publicly readable. Do not switch Pages back to **Deploy from a branch**, or pushes will stop updating the live site.
+`.nojekyll` is included so Pages serves files as-is without running Jekyll. Keep the repo public (or have GitHub Pages available on your plan) for the site to be publicly readable. Avoid switching the source to **GitHub Actions**: this repository uses Git's SHA-256 object format, which `actions/checkout` cannot fetch on hosted runners, so the deploy workflow fails.
 
 After changing content: run `node build.mjs`, then commit both the JSON and the regenerated `index.html` / `subjects/` files and push.
